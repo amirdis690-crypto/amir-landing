@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امــيــر | AMIR</title>
+  <style>
+    :root {
+      --bg: #090506;
+      --panel: #14080c;
+      --border: rgba(190, 18, 60, 0.35);
+      --primary: #9f1239;
+      --accent: #be123c;
+      --text: #fff1f2;
+      --muted: #fda4af;
+      --ok: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #280712 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(159, 18, 57, 0.25), rgba(20, 8, 12, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      background: rgba(159, 18, 57, 0.18);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    input, select {
+      flex: 1 1 180px;
+      background: #0d0508;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-action-small {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+      background: rgba(190, 18, 60, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .btn-action-small.reset {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      min-height: 22px;
+      color: var(--muted);
+    }
+
+    .codes-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .code-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #0d0508;
+      border: 1px solid rgba(190, 18, 60, 0.22);
+    }
+
+    .code-meta {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    #auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 5, 6, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .auth-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 16px;
+      line-height: 1.6;
+    }
+
+    .device-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <!-- شاشة التحقق وقفل الجهاز (HWID) -->
+  <div id="auth-overlay">
+    <div class="auth-box">
+      <span class="badge">امــيــر • HWID ACCESS</span>
+      <h2 style="margin-top: 12px;">تفعيل كود الدخول</h2>
+      <p>أدخل كود التفعيل لربطه بجهازك الحالي. الكود يرتبط بأول جهاز يتم تفعيله عليه.</p>
+      <div class="row">
+        <input id="activation-code-input" type="text" placeholder="مثال: AMIRTEST" autocomplete="off" />
+        <button id="activate-btn" type="button">تفعيل</button>
+      </div>
+      <div id="auth-status" class="status"></div>
+      <div class="device-tag" id="device-id-display"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>امــيــر — AMIR</h1>
+        <p>واجهة الوصول وإدارة أكواد التفعيل المرتبطة بمعرف الجهاز (Firestore)</p>
+      </div>
+      <div class="badge" id="session-badge">حالة الجلسة: غير مفعّل</div>
+    </header>
+
+    <section class="card">
+      <h2>إضافة كود جديد</h2>
+      <div class="row">
+        <input id="new-code-input" type="text" placeholder="اسم الكود (مثال: VIP2026)" />
+        <select id="new-code-days">
+          <option value="1">صلاحية يوم واحد</option>
+          <option value="7">صلاحية 7 أيام</option>
+          <option value="30" selected>صلاحية 30 يوماً</option>
+          <option value="365">صلاحية سنة</option>
+        </select>
+        <button id="create-code-btn" type="button">إنشاء الكود</button>
+      </div>
+      <div id="admin-status" class="status"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <h2 style="margin:0;">الأكواد المسجلة</h2>
+        <button class="btn-action-small" id="refresh-codes-btn" type="button">تحديث القائمة</button>
+      </div>
+      <div id="codes-list" class="codes-list"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      getDocs,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // استبدل apiKey و appId بالقيم الكاملة لمشروع amir-ad98b من Firebase Console
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_FULL_API_KEY_HERE",
+      authDomain: "amir-ad98b.firebaseapp.com",
+      projectId: "amir-ad98b",
+      storageBucket: "amir-ad98b.appspot.com",
+      messagingSenderId: "PUT_SENDER_ID_HERE",
+      appId: "PUT_YOUR_FULL_APP_ID_HERE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function getOrCreateDeviceId() {
+      const key = "AMIR_DEVICE_ID";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    const DEVICE_ID = getOrCreateDeviceId();
+    document.getElementById("device-id-display").textContent = `معرف الجهاز: ${DEVICE_ID}`;
+
+    const authOverlay = document.getElementById("auth-overlay");
+    const authStatus = document.getElementById("auth-status");
+    const adminStatus = document.getElementById("admin-status");
+    const sessionBadge = document.getElementById("session-badge");
+    const codesListEl = document.getElementById("codes-list");
+
+    function setAuthMessage(msg, isError = false) {
+      authStatus.textContent = msg;
+      authStatus.style.color = isError ? "var(--danger)" : "var(--muted)";
+    }
+
+    function setAdminMessage(msg, isError = false) {
+      adminStatus.textContent = msg;
+      adminStatus.style.color = isError ? "var(--danger)" : "var(--ok)";
+    }
+
+    async function activateCode() {
+      const raw = document.getElementById("activation-code-input").value.trim().toUpperCase();
+      if (!raw) {
+        setAuthMessage("يرجى إدخال كود التفعيل.", true);
+        return;
+      }
+
+      const codeRef = doc(db, "codes", raw);
+
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(codeRef);
+          if (!snap.exists()) {
+            throw new Error("الكود غير موجود.");
+          }
+
+          const data = snap.data();
+          const expiresAt = Number(data.expiresAt || 0);
+          if (expiresAt && Date.now() > expiresAt) {
+            throw new Error("انتهت صلاحية هذا الكود.");
+          }
+
+          if (data.boundDeviceId && data.boundDeviceId !== DEVICE_ID) {
+            throw new Error("هذا الكود مرتبط بجهاز آخر بالفعل.");
+          }
+
+          if (!data.boundDeviceId) {
+            tx.update(codeRef, {
+              boundDeviceId: DEVICE_ID,
+              boundAt: Date.now()
+            });
+          }
+        });
+
+        localStorage.setItem("AMIR_ACTIVE_CODE", raw);
+        authOverlay.style.display = "none";
+        sessionBadge.textContent = `مفعّل بالكود: ${raw}`;
+        await window.renderAdminCodes();
+      } catch (err) {
+        setAuthMessage(err.message || "تعذر تفعيل الكود.", true);
+      }
+    }
+
+    document.getElementById("activate-btn").addEventListener("click", activateCode);
+
+    document.getElementById("create-code-btn").addEventListener("click", async () => {
+      const code = document.getElementById("new-code-input").value.trim().toUpperCase();
+      const days = Number(document.getElementById("new-code-days").value || 30);
+
+      if (!code) {
+        setAdminMessage("اكتب اسم الكود أولاً.", true);
+        return;
+      }
+
+      const expiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
+
+      try {
+        await setDoc(doc(db, "codes", code), {
+          code,
+          expiresAt,
+          boundDeviceId: null,
+          boundAt: null
+        });
+        document.getElementById("new-code-input").value = "";
+        setAdminMessage(`تم إنشاء الكود ${code} بنجاح.`);
+        await window.renderAdminCodes();
+      } catch (err) {
+        setAdminMessage(`خطأ أثناء الإنشاء: ${err.message}`, true);
+      }
+    });
+
+    window.renderAdminCodes = async function () {
+      try {
+        const snap = await getDocs(collection(db, "codes"));
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+
+        if (!items.length) {
+          codesListEl.innerHTML = `<div class="code-item">لا توجد أكواد مسجلة حالياً.</div>`;
+          return;
+        }
+
+        codesListEl.innerHTML = items.map((item) => {
+          const codeName = item.code || item.id;
+          const isExpired = Number(item.expiresAt || 0) < Date.now();
+          const expDate = item.expiresAt ? new Date(Number(item.expiresAt)).toLocaleString("ar") : "غير محدد";
+          const boundLabel = item.boundDeviceId
+            ? `<span class="badge">مرتبط: ${String(item.boundDeviceId).slice(0, 10)}...</span>`
+            : `<span class="badge">غير مرتبط</span>`;
+
+          const resetBtn = item.boundDeviceId
+            ? `<button class="btn-action-small reset" type="button" onclick="resetCodeDevice('${codeName}')">فك الربط</button>`
+            : "";
+
+          return `
+            <div class="code-item">
+              <div>
+                <strong>${codeName}</strong>
+                <span class="code-meta">الانتهاء: ${expDate} ${isExpired ? "• منتهي" : "• ساري"}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                ${boundLabel}
+                ${resetBtn}
+                <button class="btn-action-small" type="button" onclick="deleteCode('${codeName}')">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        codesListEl.innerHTML = `<div class="code-item">تعذر تحميل الأكواد: ${err.message}</div>`;
+      }
+    };
+
+    window.resetCodeDevice = async function (code) {
+      await updateDoc(doc(db, "codes", code), {
+        boundDeviceId: null,
+        boundAt: null
+      });
+      await window.renderAdminCodes();
+    };
+
+    window.deleteCode = async function (code) {
+      if (!confirm(`هل أنت متأكد من حذف الكود ${code}؟`)) return;
+      await deleteDoc(doc(db, "codes", code));
+      await window.renderAdminCodes();
+    };
+
+    document.getElementById("refresh-codes-btn").addEventListener("click", () => {
+      window.renderAdminCodes();
+    });
+
+    async function checkCloudSession() {
+      const activeCode = localStorage.getItem("AMIR_ACTIVE_CODE");
+      if (!activeCode) return;
+
+      try {
+        const snap = await getDoc(doc(db, "codes", activeCode));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.boundDeviceId === DEVICE_ID && Date.now() < Number(data.expiresAt || 0)) {
+            authOverlay.style.display = "none";
+            sessionBadge.textContent = `مفعّل بالكود: ${activeCode}`;
+          }
+        }
+      } catch (_) {
+        // يترك شاشة التفعيل ظاهرة في حال تعذر التحقق
+      }
+    }
+
+    checkCloudSession();
+    window.renderAdminCodes();
+  </script>
+</body>
+</html>
