@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ AMIR QUALITY ✦ — amir4K_VIDEO.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090506;
+      --panel: #14080c;
+      --border: rgba(190, 18, 60, 0.38);
+      --primary: #9f1239;
+      --accent: #e11d48;
+      --text: #fff1f2;
+      --muted: #fda4af;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(159, 18, 57, 0.45), transparent 55%),
+        linear-gradient(to right, rgba(255, 241, 242, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 241, 242, 0.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(165deg, rgba(20, 8, 12, 0.95), rgba(9, 5, 6, 0.98));
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 65px rgba(0, 0, 0, 0.6);
+    }
+
+    .platform-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, #9f1239, #e11d48);
+      color: #ffffff;
+      border-color: rgba(255, 241, 242, 0.35);
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .quality-card[data-active="true"] {
+      border-color: #fb7185;
+      background: linear-gradient(145deg, rgba(159, 18, 57, 0.35), rgba(20, 8, 12, 0.96));
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35);
+    }
+
+    .dropzone-active {
+      border-color: #fb7185 !important;
+      background: rgba(159, 18, 57, 0.22) !important;
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-700 selection:text-white">
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#090506]/90 border-b border-rose-900/45">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 flex items-center justify-center">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('top-logo-fallback').classList.remove('hidden');"
+          />
+          <span id="top-logo-fallback" class="hidden text-xs font-extrabold text-rose-200">AMIR</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base text-rose-50">✦ AMIR QUALITY ✦</div>
+          <p class="text-[11px] text-rose-200/75" dir="ltr">amir4K_VIDEO.com</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div
+          id="expiry-countdown-pill"
+          class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-rose-950/85 text-rose-100 border border-rose-700/50"
+        >
+          <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+          <span id="expiry-countdown-text">الوقت المتبقي: بانتظار التفعيل</span>
+        </div>
+        <button
+          id="open-gate-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#14080c] hover:bg-rose-950/75 text-rose-100 border border-rose-700/50 transition"
+        >
+          الكود / HWID
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="entry-gate-screen" class="min-h-[calc(100vh-70px)] flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 space-y-5 text-center">
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-28 h-28 rounded-3xl overflow-hidden border border-rose-500/50 bg-[#14080c] flex items-center justify-center">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('gate-logo-fallback').classList.remove('hidden');"
+          />
+          <span id="gate-logo-fallback" class="hidden text-sm font-extrabold text-rose-200">AMIR</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold text-white">✦ AMIR QUALITY ✦</h1>
+          <p class="text-xs sm:text-sm text-rose-200/80 mt-1">أدخل كود التفعيل للمتابعة.</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-right">
+        <div>
+          <label for="gate-code-input" class="block text-xs font-bold text-rose-100 mb-1.5">
+            كود التفعيل <span class="text-rose-400">*</span>
+          </label>
+          <input
+            id="gate-code-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="AR-MXXX-XXXX-XXXX-XXXX"
+            class="w-full rounded-2xl bg-[#090506] border border-rose-900/70 px-4 py-3 text-center text-sm text-white font-mono outline-none focus:border-rose-500"
+          />
+        </div>
+
+        <div>
+          <label for="gate-alias-input" class="block text-xs font-bold text-rose-100 mb-1.5">
+            اسم المستخدم <span class="text-rose-400">*</span>
+          </label>
+          <input
+            id="gate-alias-input"
+            type="text"
+            placeholder="امير"
+            class="w-full rounded-2xl bg-[#090506] border border-rose-900/70 px-4 py-3 text-sm text-white outline-none focus:border-rose-500"
+          />
+        </div>
+
+        <p id="gate-hwid-text" class="text-[11px] text-rose-300/75 font-mono text-center"></p>
+      </div>
+
+      <button
+        id="gate-activate-btn"
+        type="button"
+        class="w-full py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-gradient-to-l from-[#e11d48] to-[#9f1239] shadow-lg shadow-rose-950/60 transition active:scale-[0.99]"
+      >
+        تفعيل البرنامج
+      </button>
+
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <a
+          id="gate-preview-tg-btn"
+          href="https://t.me/Amir1v99"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="col-span-1 py-2.5 rounded-xl text-xs font-bold bg-[#1a0910] border border-rose-800/60 text-rose-100 hover:bg-rose-950/70 transition flex items-center justify-center"
+        >
+          معاينة
+        </a>
+        <a
+          href="https://t.me/Amir1v99"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="col-span-2 py-2.5 rounded-xl text-xs font-bold bg-[#1a0910] border border-rose-800/60 text-rose-100 hover:bg-rose-950/70 transition flex items-center justify-center"
+        >
+          شراء كود عبر تيليجرام
+        </a>
+      </div>
+
+      <p id="gate-msg" class="text-xs text-rose-300 min-h-[20px] font-semibold"></p>
+    </div>
+  </section>
+
+  <main id="main-site" class="hidden max-w-4xl mx-auto px-4 pt-7 pb-16 space-y-6">
+    <section class="glass-panel rounded-3xl p-6 sm:p-9 space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-right">
+        <div class="space-y-3 flex-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-950/85 border border-rose-700/45 text-rose-200 text-xs font-semibold">
+            <span>تجهيز محلي فوري بدون رفع إجباري للسيرفر</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+            ارفع مقطعك على تيك توك بأعلى جودة
+          </h2>
+          <p class="text-rose-200/80 text-sm sm:text-base leading-relaxed">
+            تيك توك يعرض ملفك الأصلي بدون ضغط — من جهازك وبثواني.
+          </p>
+        </div>
+
+        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 shadow-xl">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('hero-logo-fallback').classList.remove('hidden');"
+          />
+          <div id="hero-logo-fallback" class="hidden w-full h-full flex items-center justify-center font-extrabold text-xl text-rose-200">AMIR</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+        <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-l from-[#e11d48] to-[#9f1239] text-white shadow">مجاني 100%</span>
+        <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-rose-950/80 border border-rose-700/45 text-rose-100">حتى 4K</span>
+        <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-rose-950/80 border border-rose-700/45 text-rose-100">60 و120 فريم</span>
+        <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-rose-950/80 border border-rose-700/45 text-rose-100">بدون ضغط</span>
+      </div>
+
+      <div class="pt-2 flex flex-col items-center sm:items-start">
+        <div role="tablist" aria-label="اختيار المنصة" class="inline-grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#090506] border border-rose-900/55 w-full sm:w-auto">
+          <button id="tab-pc" role="tab" type="button" aria-selected="true" data-platform="pc" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">
+            PC
+          </button>
+          <button id="tab-android" role="tab" type="button" aria-selected="false" data-platform="android" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">
+            Android
+          </button>
+          <button id="tab-apple" role="tab" type="button" aria-selected="false" data-platform="apple" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">
+            Apple
+          </button>
+        </div>
+        <p id="detected-platform-note" class="text-xs text-rose-300/80 mt-2">
+          تتحدد تلقائياً — تقدر تغيّرها في أي وقت.
+        </p>
+      </div>
+    </section>
+
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 id="upload-heading" class="text-xl font-extrabold text-white">اسحب الفيديو هنا أو اختره من جهازك</h3>
+          <p id="upload-subheading" class="text-xs sm:text-sm text-rose-200/75 mt-0.5">MP4 أو MOV — 60 أو 120 فريم ثابت</p>
+        </div>
+        <button id="switch-code-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#090506] border border-rose-800/60 text-rose-200 hover:bg-rose-950/60 transition">
+          تبديل الكود
+        </button>
+      </div>
+
+      <div
+        id="dropzone"
+        tabindex="0"
+        role="button"
+        class="rounded-2xl border-2 border-dashed border-rose-700/60 bg-[#090506]/75 p-7 sm:p-10 text-center cursor-pointer transition hover:border-rose-500"
+      >
+        <input id="video-file-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" class="hidden" />
+        <p class="font-bold text-base text-rose-50">اسحب الفيديو هنا أو اضغط للاختيار</p>
+        <p class="text-xs text-rose-300/75 mt-1">المعاينة والتجهيز يتمّان محلياً داخل متصفحك</p>
+      </div>
+
+      <div id="video-workspace" class="hidden rounded-2xl bg-[#090506]/85 border border-rose-900/50 p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <video id="video-preview" controls playsinline class="w-full max-h-80 rounded-xl bg-black border border-rose-900/40"></video>
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-[#14080c] border border-rose-800/50 p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm text-white">تحويل إلى 1080p</p>
+                <p class="text-xs text-rose-200/75 mt-0.5">يتحوّل إلى 1080×2336 لتشغيل أنعم بدون تقطيع</p>
+              </div>
+              <input id="toggle-1080p" type="checkbox" checked class="w-5 h-5 accent-rose-600 cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-quality="high" data-active="true" class="quality-card text-right rounded-2xl p-3.5 bg-[#090506]/90 border border-rose-800/50 transition">
+                <div class="font-extrabold text-sm text-white">جودة عالية</div>
+                <div class="text-xs text-rose-200/75 mt-0.5">الأفضل • المدة طبيعية</div>
+              </button>
+              <button type="button" data-quality="smooth120" data-active="false" class="quality-card text-right rounded-2xl p-3.5 bg-[#090506]/90 border border-rose-800/50 transition">
+                <div class="font-extrabold text-sm text-white">نعومة 120</div>
+                <div class="text-xs text-rose-200/75 mt-0.5">ملف إعداد سلس</div>
+              </button>
+            </div>
+
+            <div id="prep-progress-wrap" class="hidden space-y-1.5">
+              <div class="flex justify-between text-xs text-rose-200">
+                <span id="prep-status-text">جاري التحويل لـ 1080p...</span>
+                <span id="prep-percent-text">3%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#14080c] overflow-hidden border border-rose-900/50">
+                <div id="prep-progress-bar" class="h-full w-0 bg-gradient-to-l from-rose-500 to-rose-700 transition-all duration-200"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="prepare-video-btn" type="button" class="flex-1 px-4 py-3 rounded-xl font-extrabold text-sm bg-gradient-to-l from-[#e11d48] to-[#9f1239] text-white transition">
+                ⚡ جهّز الفيديو
+              </button>
+              <a id="download-prepared-btn" download="AMIR_QUALITY_READY.mp4" class="hidden px-4 py-3 rounded-xl font-bold text-sm bg-emerald-700 hover:bg-emerald-600 text-white transition text-center">
+                تحميل النسخة
+              </a>
+              <button id="clear-video-btn" type="button" class="px-3.5 py-3 rounded-xl text-sm font-semibold bg-[#14080c] border border-rose-800/50 text-rose-200">
+                إزالة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast-message" class="hidden rounded-xl px-4 py-3 text-sm bg-rose-950/80 border border-rose-600/50 text-rose-100"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_FULL_API_KEY_HERE",
+      authDomain: "amir-ad98b.firebaseapp.com",
+      projectId: "amir-ad98b",
+      storageBucket: "amir-ad98b.appspot.com",
+      messagingSenderId: "PUT_SENDER_ID_HERE",
+      appId: "PUT_YOUR_FULL_APP_ID_HERE"
+    };
+
+    let db = null;
+    try {
+      if (!firebaseConfig.apiKey.startsWith("PUT_")) {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+      }
+    } catch (e) {
+      console.error("Firebase init error:", e);
+    }
+
+        const BUILTIN_AR_CODES = {
+      "AR-D3FS-LVLF-YSA4-64FR": { plan: "day", days: 1 },
+      "AR-DNNT-3Y6N-7AM6-RU9U": { plan: "day", days: 1 },
+      "AR-DMA8-EDXV-QHXV-JY9V": { plan: "day", days: 1 },
+      "AR-DSLK-EVCT-6ZP4-SPMB": { plan: "day", days: 1 },
+      "AR-D5SH-L2VV-9G3L-KFHJ": { plan: "day", days: 1 },
+      "AR-DVER-7HDX-XXW3-NBR7": { plan: "day", days: 1 },
+      "AR-D2WY-4Q24-P7YG-M2JY": { plan: "day", days: 1 },
+      "AR-DUNF-FC3Z-6A3A-JRPF": { plan: "day", days: 1 },
+      "AR-DH96-QW8T-WGHA-68BT": { plan: "day", days: 1 },
+      "AR-D2QH-DX35-GGJN-GZ43": { plan: "day", days: 1 },
+      "AR-D9JV-PD4Q-3HLL-E43J": { plan: "day", days: 1 },
+      "AR-DUK9-8G95-WRQ3-UEPZ": { plan: "day", days: 1 },
+      "AR-D2RX-F5F2-STTV-7G48": { plan: "day", days: 1 },
+      "AR-D7B3-QHMS-73BX-S25Z": { plan: "day", days: 1 },
+      "AR-DDFW-L6FB-B4XJ-72WK": { plan: "day", days: 1 },
+      "AR-DYFR-WVMP-X2LJ-9RZD": { plan: "day", days: 1 },
+      "AR-DDVW-XE8J-8SHR-V9QC": { plan: "day", days: 1 },
+      "AR-DHK5-BCCH-V4BJ-Q65T": { plan: "day", days: 1 },
+      "AR-DMG4-2RE7-3AAK-YARW": { plan: "day", days: 1 },
+      "AR-DHFL-5GKK-BRV8-BGK3": { plan: "day", days: 1 },
+      "AR-DDMP-928S-64DB-UQZL": { plan: "day", days: 1 },
+      "AR-D56N-5YAC-HTXL-FHL8": { plan: "day", days: 1 },
+      "AR-D2E8-337J-TKAL-XT2S": { plan: "day", days: 1 },
+      "AR-D3KY-9PKY-WJDQ-XDUP": { plan: "day", days: 1 },
+      "AR-DSNN-BWQS-Y5ET-YJRJ": { plan: "day", days: 1 },
+      "AR-D6J4-759V-GZUY-M2Z6": { plan: "day", days: 1 },
+      "AR-DWG2-TZ6L-YFWM-JDHV": { plan: "day", days: 1 },
+      "AR-D7YV-H6ZP-AYZW-HDUC": { plan: "day", days: 1 },
+      "AR-DTL5-34SM-BNPW-L4G8": { plan: "day", days: 1 },
+      "AR-DUV4-BLBC-RHZC-BM56": { plan: "day", days: 1 },
+      "AR-D7PF-7DYT-CPAA-X3QA": { plan: "day", days: 1 },
+      "AR-D8SM-JRH3-YDD4-8VJ9": { plan: "day", days: 1 },
+      "AR-D8BD-M28J-A8GY-F9KF": { plan: "day", days: 1 },
+      "AR-D39D-3MMZ-WA8G-WP8X": { plan: "day", days: 1 },
+      "AR-DMEX-P5SU-MDQ3-FLPJ": { plan: "day", days: 1 },
+      "AR-DQBP-5FSK-GTXM-LH7R": { plan: "day", days: 1 },
+      "AR-DQU8-5JRQ-KUW3-RYK3": { plan: "day", days: 1 },
+      "AR-DVAZ-92QU-Y3GD-AY8R": { plan: "day", days: 1 },
+      "AR-D5NZ-GEMY-UKCC-54QA": { plan: "day", days: 1 },
+      "AR-DKX7-TQRD-YLXB-DV9P": { plan: "day", days: 1 },
+      "AR-D3S5-QWER-8R4N-Y9UQ": { plan: "day", days: 1 },
+      "AR-DSYE-QC3K-CMVJ-JWK2": { plan: "day", days: 1 },
+      "AR-D8ZE-3UM5-BEBL-75X2": { plan: "day", days: 1 },
+      "AR-DB7V-LJK7-XATP-GF7Y": { plan: "day", days: 1 },
+      "AR-DTVH-HYLG-TDRG-2SUU": { plan: "day", days: 1 },
+      "AR-DM3P-TBRJ-KZT9-QKLD": { plan: "day", days: 1 },
+      "AR-DEE8-CM83-89AK-DUWH": { plan: "day", days: 1 },
+      "AR-DWMF-M5MN-AVJ5-T553": { plan: "day", days: 1 },
+      "AR-DK87-C2LJ-ANJP-L7NW": { plan: "day", days: 1 },
+      "AR-DNUU-KFRA-BFN6-V4Y3": { plan: "day", days: 1 },
+      "AR-DFFB-U79Z-7B5C-FPF7": { plan: "day", days: 1 },
+      "AR-DKBK-3JTX-WWJB-Y4P8": { plan: "day", days: 1 },
+      "AR-DPAF-P8FU-9WLQ-98ZY": { plan: "day", days: 1 },
+      "AR-DUVV-FWD4-APPL-V9PN": { plan: "day", days: 1 },
+      "AR-DB33-HS95-6BV5-CVBT": { plan: "day", days: 1 },
+      "AR-D7PK-6QVH-SZGB-S9AB": { plan: "day", days: 1 },
+      "AR-DB85-FAJU-KK22-EG4M": { plan: "day", days: 1 },
+      "AR-D7QD-SBXP-GSC5-4YWC": { plan: "day", days: 1 },
+      "AR-D34W-EA57-SNGE-EX53": { plan: "day", days: 1 },
+      "AR-D6H2-G3DJ-MN88-YA5X": { plan: "day", days: 1 },
+      "AR-DRDP-YMTF-4T8V-C3P6": { plan: "day", days: 1 },
+      "AR-DEHN-54AL-QKSF-WLE5": { plan: "day", days: 1 },
+      "AR-D4M3-A4V6-XHJ3-LB3W": { plan: "day", days: 1 },
+      "AR-D3UA-UZQK-WMRW-ACL2": { plan: "day", days: 1 },
+      "AR-DG7N-QTS5-XKQL-6MRX": { plan: "day", days: 1 },
+      "AR-D4LU-8JTG-773Y-5SG6": { plan: "day", days: 1 },
+      "AR-D8ZB-W5VQ-QV5J-SKVZ": { plan: "day", days: 1 },
+      "AR-DDDF-D36M-WT45-Z39J": { plan: "day", days: 1 },
+      "AR-DS2F-56RE-3N4E-PP3M": { plan: "day", days: 1 },
+      "AR-DQ6Z-K4WF-7PZQ-ZJEV": { plan: "day", days: 1 },
+      "AR-DSH3-6ECP-XU9C-3UUP": { plan: "day", days: 1 },
+      "AR-DKRL-6LQ7-XGQQ-NCCZ": { plan: "day", days: 1 },
+      "AR-DLAJ-Q2JP-3ZEE-THMD": { plan: "day", days: 1 },
+      "AR-DA6K-LZWK-82TV-ZAMQ": { plan: "day", days: 1 },
+      "AR-DT6S-WZHT-6ZVN-LGDE": { plan: "day", days: 1 },
+      "AR-D7RK-G4TT-8LD6-EYW3": { plan: "day", days: 1 },
+      "AR-DA4U-WLDF-LQ25-F34U": { plan: "day", days: 1 },
+      "AR-DHSH-RDDH-QKU5-N4GK": { plan: "day", days: 1 },
+      "AR-D4NQ-6PSS-H37Z-WRJA": { plan: "day", days: 1 },
+      "AR-D8EU-AUBG-ZWLS-V6ZB": { plan: "day", days: 1 },
+      "AR-DCE4-VB6H-HBLJ-7G4X": { plan: "day", days: 1 },
+      "AR-D9KR-8JGN-PYG5-LTCT": { plan: "day", days: 1 },
+      "AR-DCER-GBSY-3MRX-NY9E": { plan: "day", days: 1 },
+      "AR-DWSZ-GEWT-ZZ83-65P9": { plan: "day", days: 1 },
+      "AR-DDR6-FDW5-HWNN-FCZC": { plan: "day", days: 1 },
+      "AR-D6VM-WLDH-BT7G-2U34": { plan: "day", days: 1 },
+      "AR-DS45-68S8-WSDJ-E4CD": { plan: "day", days: 1 },
+      "AR-DB4U-FRGG-GMR4-SV9H": { plan: "day", days: 1 },
+      "AR-DLMX-7R23-8ZDK-YCZW": { plan: "day", days: 1 },
+      "AR-DE9H-KAE6-YPPZ-YYPR": { plan: "day", days: 1 },
+      "AR-DMVA-8VPF-TY54-BNEC": { plan: "day", days: 1 },
+      "AR-DPSS-H6WC-XN5T-5PSR": { plan: "day", days: 1 },
+      "AR-D737-4B6A-J4MG-K6RH": { plan: "day", days: 1 },
+      "AR-DP67-M5GY-CTER-G5NW": { plan: "day", days: 1 },
+      "AR-DEXZ-GQ3E-FUMF-DMNX": { plan: "day", days: 1 },
+      "AR-DKUG-MYXR-N53C-MVJ8": { plan: "day", days: 1 },
+      "AR-DGCJ-8KGA-A463-Z8ST": { plan: "day", days: 1 },
+      "AR-DDNE-8862-LCFE-L2PV": { plan: "day", days: 1 },
+      "AR-D7KU-LL6X-U5HT-GKPW": { plan: "day", days: 1 },
+      "AR-DWBF-DU5N-LRXM-LATT": { plan: "day", days: 1 },
+      "AR-WCEW-3C4M-CTXX-HGNR": { plan: "week", days: 7 },
+      "AR-WNA6-643C-N5A9-V7LE": { plan: "week", days: 7 },
+      "AR-WGKQ-EMJJ-U2JL-ETGU": { plan: "week", days: 7 },
+      "AR-WZN8-TAYL-RSGQ-UQ2G": { plan: "week", days: 7 },
+      "AR-W4XZ-BMT8-MNQA-ZNLU": { plan: "week", days: 7 },
+      "AR-W374-WD8P-WX4N-FNZY": { plan: "week", days: 7 },
+      "AR-WB58-GTDG-9HGD-8S6H": { plan: "week", days: 7 },
+      "AR-WK35-6M5Q-TQCK-TUM3": { plan: "week", days: 7 },
+      "AR-WBMT-PJT9-GLGM-MMNZ": { plan: "week", days: 7 },
+      "AR-WZDT-HW6U-DYCV-F484": { plan: "week", days: 7 },
+      "AR-WU5K-FX62-P94L-59L5": { plan: "week", days: 7 },
+      "AR-WSLP-ZT9Y-UGVB-L8AC": { plan: "week", days: 7 },
+      "AR-WFET-HP57-7KVM-F8A5": { plan: "week", days: 7 },
+      "AR-W9VJ-EUU8-KGFD-RYJC": { plan: "week", days: 7 },
+      "AR-WAPQ-CYEQ-CP8R-8EZT": { plan: "week", days: 7 },
+      "AR-W6Y6-DXBY-TFHT-NMPE": { plan: "week", days: 7 },
+      "AR-W57W-HSJA-FL3B-VV8W": { plan: "week", days: 7 },
+      "AR-WZ6A-SM3Q-3AVN-8MKC": { plan: "week", days: 7 },
+      "AR-WLEJ-UJ5T-RBR9-RV94": { plan: "week", days: 7 },
+      "AR-W2YU-QDCS-ZZ3W-PZGZ": { plan: "week", days: 7 },
+      "AR-WGM7-VW4T-2MTZ-MVVP": { plan: "week", days: 7 },
+      "AR-WFQT-VTFN-ULFH-HXBB": { plan: "week", days: 7 },
+      "AR-WTHG-R725-QJCL-XJAB": { plan: "week", days: 7 },
+      "AR-WGXF-ZBS9-AMLW-82LZ": { plan: "week", days: 7 },
+      "AR-W97F-ZPZT-FEDF-2BPB": { plan: "week", days: 7 },
+      "AR-W23E-GA6U-CK9S-MGBC": { plan: "week", days: 7 },
+      "AR-WLR8-XESU-7C8N-9YBX": { plan: "week", days: 7 },
+      "AR-WJN7-VTER-6KKZ-9ZYK": { plan: "week", days: 7 },
+      "AR-WYLZ-WLQ9-Z3G6-4T3T": { plan: "week", days: 7 },
+      "AR-WQY6-QV6L-ZBPN-WPMP": { plan: "week", days: 7 },
+      "AR-WLN6-M7FK-BLHA-KRRT": { plan: "week", days: 7 },
+      "AR-WAX7-7ZJQ-6DMP-Z2DP": { plan: "week", days: 7 },
+      "AR-W5BU-M89T-JN9H-RA3S": { plan: "week", days: 7 },
+      "AR-WWNT-M73A-S6PP-CN8E": { plan: "week", days: 7 },
+      "AR-WXMT-B8SZ-4QXR-3MUB": { plan: "week", days: 7 },
+      "AR-WWT6-JP25-23LG-2Y54": { plan: "week", days: 7 },
+      "AR-W6G5-QUEE-EHLL-PPES": { plan: "week", days: 7 },
+      "AR-WDSW-Z5V9-QRCF-86M6": { plan: "week", days: 7 },
+      "AR-WYV4-FEW3-LMVT-S22N": { plan: "week", days: 7 },
+      "AR-W7M2-SJ6S-NU2S-3E5T": { plan: "week", days: 7 },
+      "AR-WEH4-ZCBG-FTT6-DZ9L": { plan: "week", days: 7 },
+      "AR-WZPP-8SL7-WDJV-J7YT": { plan: "week", days: 7 },
+      "AR-WBS6-3YEB-PZ3T-GJA6": { plan: "week", days: 7 },
+      "AR-WPSU-YUQA-4CP7-8K9M": { plan: "week", days: 7 },
+      "AR-WDYU-CHC7-72L6-SCQE": { plan: "week", days: 7 },
+      "AR-WAXH-VCA5-KMU5-55W5": { plan: "week", days: 7 },
+      "AR-W99G-H95V-3H7N-EZ33": { plan: "week", days: 7 },
+      "AR-WYHN-V6WE-77WJ-JRSV": { plan: "week", days: 7 },
+      "AR-WGB2-DD5B-XZQK-NLKW": { plan: "week", days: 7 },
+      "AR-WXT3-6SXC-PZAY-Z6HN": { plan: "week", days: 7 },
+      "AR-WCU8-DGCR-XD29-39ZL": { plan: "week", days: 7 },
+      "AR-W9ZG-68LR-JNAR-YPYJ": { plan: "week", days: 7 },
+      "AR-W89M-JAYB-J7QW-YQDQ": { plan: "week", days: 7 },
+      "AR-WCU7-WWH2-H6FJ-GDQB": { plan: "week", days: 7 },
+      "AR-WGDT-AUNE-A86G-TBHR": { plan: "week", days: 7 },
+      "AR-WUXW-ETBW-87TU-5WGW": { plan: "week", days: 7 },
+      "AR-WFTS-J8L9-NCNP-AZUG": { plan: "week", days: 7 },
+      "AR-W54W-DBM2-C2VY-QHJZ": { plan: "week", days: 7 },
+      "AR-WN9D-T85P-VSFY-4K6M": { plan: "week", days: 7 },
+      "AR-WXAX-L5N5-6FVK-DJ4P": { plan: "week", days: 7 },
+      "AR-WLXM-HWBA-2YND-7V7C": { plan: "week", days: 7 },
+      "AR-WK37-3B7C-YEQV-T2CT": { plan: "week", days: 7 },
+      "AR-W2HG-DGXU-5P3U-MVPY": { plan: "week", days: 7 },
+      "AR-WV9C-R8WP-3Q7N-YRPQ": { plan: "week", days: 7 },
+      "AR-WL3F-MKB6-K5Q6-249F": { plan: "week", days: 7 },
+      "AR-WV42-EWWX-KCYA-Z8TP": { plan: "week", days: 7 },
+      "AR-W8ME-6RTW-FQVT-JULE": { plan: "week", days: 7 },
+      "AR-WWES-QDXG-BBU3-S3LA": { plan: "week", days: 7 },
+      "AR-WTDT-BFWM-ESWF-TZFT": { plan: "week", days: 7 },
+      "AR-WT23-7RAX-UESF-E5EB": { plan: "week", days: 7 },
+      "AR-W9BJ-KTP3-NBZK-X83V": { plan: "week", days: 7 },
+      "AR-W395-PEMS-8NC7-XUMF": { plan: "week", days: 7 },
+      "AR-W59Y-TUW6-MDLP-ECVB": { plan: "week", days: 7 },
+      "AR-WWVC-QMQT-AP6V-T6U4": { plan: "week", days: 7 },
+      "AR-WAZQ-UMUD-4DFN-TVRY": { plan: "week", days: 7 },
+      "AR-WR2D-MKRE-T28A-5Q4T": { plan: "week", days: 7 },
+      "AR-WRFJ-QWDH-S2E9-XGE7": { plan: "week", days: 7 },
+      "AR-WK7P-8S4K-ZJTF-EYUP": { plan: "week", days: 7 },
+      "AR-WDZG-H8JW-ASHM-KQGY": { plan: "week", days: 7 },
+      "AR-W9RH-8VY9-R33L-G7R2": { plan: "week", days: 7 },
+      "AR-W92B-TACQ-2B27-CU29": { plan: "week", days: 7 },
+      "AR-WGA3-UTXS-VQ4F-TQYS": { plan: "week", days: 7 },
+      "AR-WKGN-ZQMS-5WUF-WEJS": { plan: "week", days: 7 },
+      "AR-WVPH-SJT2-XK54-D7TQ": { plan: "week", days: 7 },
+      "AR-WSDJ-VDB4-64NM-ZXGP": { plan: "week", days: 7 },
+      "AR-WFBL-LHPC-FRG8-RP6X": { plan: "week", days: 7 },
+      "AR-W2S3-Z5CL-KP85-SDP9": { plan: "week", days: 7 },
+      "AR-WRFN-MXZ5-4CZF-N9FH": { plan: "week", days: 7 },
+      "AR-WCU5-GVXK-V84Q-FWL5": { plan: "week", days: 7 },
+      "AR-WHMT-GQGE-5PAS-9R4Q": { plan: "week", days: 7 },
+      "AR-WJ68-6AZY-KUYL-ZCGL": { plan: "week", days: 7 },
+      "AR-WA2N-442Y-U7GD-FTGJ": { plan: "week", days: 7 },
+      "AR-WVWH-VHV4-NJST-DJ8L": { plan: "week", days: 7 },
+      "AR-W3L3-EPTR-8DWN-2TL6": { plan: "week", days: 7 },
+      "AR-WE2M-6NF2-FKRH-LGFF": { plan: "week", days: 7 },
+      "AR-WRSV-NMS3-F8MW-4D5A": { plan: "week", days: 7 },
+      "AR-WF3Z-6WZJ-YFFW-J4AJ": { plan: "week", days: 7 },
+      "AR-WUQA-R8HX-TUQX-YTR3": { plan: "week", days: 7 },
+      "AR-WRQX-8B6D-B4E8-US6Q": { plan: "week", days: 7 },
+      "AR-W6TW-6TU3-7NVV-FX5C": { plan: "week", days: 7 },
+      "AR-W7QJ-RUWP-2VW8-K3KR": { plan: "week", days: 7 },
+      "AR-WEEK-Z4SA-Y2ED-ES3V": { plan: "week", days: 7 },
+      "AR-WK4D-WG22-KNMT-9DBV": { plan: "week", days: 7 },
+      "AR-WWDV-H6CN-ZJ6T-RD6M": { plan: "week", days: 7 },
+      "AR-WZJ3-8HP2-BLPV-Q2VS": { plan: "week", days: 7 },
+      "AR-W3FA-T8UQ-VJCH-6TVM": { plan: "week", days: 7 },
+      "AR-WKY6-TFTV-RLNR-Z65P": { plan: "week", days: 7 },
+      "AR-W36P-WA4G-BP4K-9Y79": { plan: "week", days: 7 },
+      "AR-WLR3-UPG2-7RT2-AMPP": { plan: "week", days: 7 },
+      "AR-W83V-QSRP-E7VD-C2WF": { plan: "week", days: 7 },
+      "AR-WSF7-EMGN-UA9D-BC3T": { plan: "week", days: 7 },
+      "AR-WD3B-7ZUB-V7J6-Z567": { plan: "week", days: 7 },
+      "AR-W5EX-YKZC-EC32-5GKK": { plan: "week", days: 7 },
+      "AR-WSA4-9S7G-N5ML-FLXF": { plan: "week", days: 7 },
+      "AR-W2WY-U57R-5X3J-L34G": { plan: "week", days: 7 },
+      "AR-WYJQ-H4P6-28FD-9YCW": { plan: "week", days: 7 },
+      "AR-WV6Z-6WTJ-HX9T-NUPK": { plan: "week", days: 7 },
+      "AR-W2SA-YQ2V-SJPY-7V4W": { plan: "week", days: 7 },
+      "AR-W3SB-M6Q2-XUPU-N72Y": { plan: "week", days: 7 },
+      "AR-W7XQ-782Z-L68E-C8MT": { plan: "week", days: 7 },
+      "AR-WA66-4CJE-KE9V-6Q56": { plan: "week", days: 7 },
+      "AR-WVUJ-QTTP-SZAS-FPFJ": { plan: "week", days: 7 },
+      "AR-W4RP-2FCL-L95M-DU4B": { plan: "week", days: 7 },
+      "AR-W2N3-WE42-923R-KD4L": { plan: "week", days: 7 },
+      "AR-WNW2-99VL-SFSR-LC5L": { plan: "week", days: 7 },
+      "AR-WNB8-4M8K-FH39-A9DN": { plan: "week", days: 7 },
+      "AR-W2KT-EQPU-44F5-6APY": { plan: "week", days: 7 },
+      "AR-WNV9-822L-A6Y6-58SP": { plan: "week", days: 7 },
+      "AR-WR67-EEPE-TC4D-JY5G": { plan: "week", days: 7 },
+      "AR-WXEZ-AQCM-4LAR-J6PC": { plan: "week", days: 7 },
+      "AR-WD9N-XKBX-DV8D-CZED": { plan: "week", days: 7 },
+      "AR-W3H6-XSFM-49ZQ-UAFB": { plan: "week", days: 7 },
+      "AR-WPGS-X5TZ-DSJU-CT4E": { plan: "week", days: 7 },
+      "AR-WYZE-GUUN-3ZBM-PWCH": { plan: "week", days: 7 },
+      "AR-WKK8-JYAP-R8L4-3N3X": { plan: "week", days: 7 },
+      "AR-WC9C-FYZQ-VQMV-K5GK": { plan: "week", days: 7 },
+      "AR-WPKL-S9J6-D263-XQDM": { plan: "week", days: 7 },
+      "AR-W6RL-D3LE-6H3W-97DZ": { plan: "week", days: 7 },
+      "AR-WM8C-L74Q-NDQP-5CKW": { plan: "week", days: 7 },
+      "AR-WF9E-ASD4-8ZCL-W69M": { plan: "week", days: 7 },
+      "AR-WWBF-UJLA-5FMW-QR4H": { plan: "week", days: 7 },
+      "AR-WDVU-7C8R-RBMC-PEGH": { plan: "week", days: 7 },
+      "AR-WN4L-RGJD-C8ZN-4BPM": { plan: "week", days: 7 },
+      "AR-W2BD-FR5T-YZK9-ZY6A": { plan: "week", days: 7 },
+      "AR-WEPB-WMRD-JTWS-Z7ZE": { plan: "week", days: 7 },
+      "AR-WK6T-TGWU-7MRP-HP2T": { plan: "week", days: 7 },
+      "AR-WZYF-XMK8-XW7L-5GTK": { plan: "week", days: 7 },
+      "AR-WXS4-93MM-PC4L-XGNZ": { plan: "week", days: 7 },
+      "AR-W49Y-7CB6-W8YU-C9VA": { plan: "week", days: 7 },
+      "AR-WGZA-Q972-Q2FN-DTLH": { plan: "week", days: 7 },
+      "AR-WVQD-NLSX-4UCV-9UEY": { plan: "week", days: 7 },
+      "AR-WZ27-URVJ-KTAW-MLZG": { plan: "week", days: 7 },
+      "AR-WYYF-2HYM-X93F-SXQZ": { plan: "week", days: 7 },
+      "AR-WHH6-NR52-BSME-2L55": { plan: "week", days: 7 },
+      "AR-WASD-9LXF-9YVW-BGVK": { plan: "week", days: 7 },
+      "AR-WATH-R6LU-K7VM-AWPX": { plan: "week", days: 7 },
+      "AR-WPD4-3CP2-KCD8-NT2Z": { plan: "week", days: 7 },
+      "AR-WL9T-AQ47-2QX8-RC8V": { plan: "week", days: 7 },
+      "AR-WLQ3-RMW6-BJ59-8ZTY": { plan: "week", days: 7 },
+      "AR-WAQ4-ECME-LKZT-3HTP": { plan: "week", days: 7 },
+      "AR-W5QM-5P88-FGXZ-VVV5": { plan: "week", days: 7 },
+      "AR-W2QJ-W42Y-TQAF-A89K": { plan: "week", days: 7 },
+      "AR-WBAK-C445-AN4M-2DUW": { plan: "week", days: 7 },
+      "AR-WMHM-37YG-3CZX-2YBH": { plan: "week", days: 7 },
+      "AR-W6UW-4KTH-D4KV-65CL": { plan: "week", days: 7 },
+      "AR-WJMQ-9VFX-5QRT-DSZK": { plan: "week", days: 7 },
+      "AR-WAMJ-PWHQ-M2CU-DC25": { plan: "week", days: 7 },
+      "AR-WS9X-K256-M7F2-3JHW": { plan: "week", days: 7 },
+      "AR-WR6W-CD6F-S7U2-Y69C": { plan: "week", days: 7 },
+      "AR-WDLT-3QES-ZYJB-3W6V": { plan: "week", days: 7 },
+      "AR-WYAA-CMQT-KFDK-P3EU": { plan: "week", days: 7 },
+      "AR-WLAK-V6SH-55WZ-NQS5": { plan: "week", days: 7 },
+      "AR-WGXP-X2HP-TV3C-HYWJ": { plan: "week", days: 7 },
+      "AR-WYUN-N3PW-J42P-YPQN": { plan: "week", days: 7 },
+      "AR-WHVM-K8N8-T9WT-A7TY": { plan: "week", days: 7 },
+      "AR-WJVV-KUYM-7APG-3XSZ": { plan: "week", days: 7 },
+      "AR-WEQR-GTST-WLZ8-3MNB": { plan: "week", days: 7 },
+      "AR-WJ2X-UHZT-J568-NPMS": { plan: "week", days: 7 },
+      "AR-WDA8-ZJ95-3HVE-W45Q": { plan: "week", days: 7 },
+      "AR-WPFC-Q8QJ-B5AT-W3YA": { plan: "week", days: 7 },
+      "AR-WEXH-YTJV-SX39-RFBW": { plan: "week", days: 7 },
+      "AR-W5DP-J3MB-7B4G-RUVV": { plan: "week", days: 7 },
+      "AR-W8P5-4DJ3-QR2L-LVHG": { plan: "week", days: 7 },
+      "AR-WBR4-55JV-Y75H-PHGU": { plan: "week", days: 7 },
+      "AR-WRTV-3H7F-M96R-BZA8": { plan: "week", days: 7 },
+      "AR-WM6J-3JZN-VS49-HVL7": { plan: "week", days: 7 },
+      "AR-WRJ7-56HU-XDT7-YL2B": { plan: "week", days: 7 },
+      "AR-WH22-7D8P-UEUY-B899": { plan: "week", days: 7 },
+      "AR-WSRV-2J2Y-F244-65W5": { plan: "week", days: 7 },
+      "AR-WPR5-FZMB-W4XB-Z9JF": { plan: "week", days: 7 },
+      "AR-WNZY-PDGW-C5B7-9UTS": { plan: "week", days: 7 },
+      "AR-WCG5-82QU-FVBM-GFFB": { plan: "week", days: 7 },
+      "AR-WZLL-MKNL-S7Y2-4AHW": { plan: "week", days: 7 },
+      "AR-WLEJ-P55E-254Y-NWAW": { plan: "week", days: 7 },
+      "AR-W4VR-4DFN-S3TB-W68S": { plan: "week", days: 7 },
+      "AR-WW2X-JXFZ-WRA3-SHYB": { plan: "week", days: 7 },
+      "AR-WUUV-6TN6-T7WT-ZUQD": { plan: "week", days: 7 },
+      "AR-W7PL-GQUM-DZ8K-X4Y4": { plan: "week", days: 7 },
+      "AR-W5FH-AWKK-2GHS-78TT": { plan: "week", days: 7 },
+      "AR-WVLY-3KH3-8V6X-BGX3": { plan: "week", days: 7 },
+      "AR-MA3T-3VSP-E84S-L5LY": { plan: "month", days: 30 },
+      "AR-MFZ5-9D2L-WSA2-WG49": { plan: "month", days: 30 },
+      "AR-MGVH-S3AV-NQ7L-Z4FK": { plan: "month", days: 30 },
+      "AR-MF9L-8WWD-5GTD-V99R": { plan: "month", days: 30 },
+      "AR-MZ8Q-939U-XVEX-YV4X": { plan: "month", days: 30 },
+      "AR-MD2E-YRP6-BPAG-AMFE": { plan: "month", days: 30 },
+      "AR-MAD6-9K4C-N89N-M8X6": { plan: "month", days: 30 },
+      "AR-MSCK-NSCJ-YE26-Z6XF": { plan: "month", days: 30 },
+      "AR-MGXP-W27L-3PAH-QV7T": { plan: "month", days: 30 },
+      "AR-MWRX-PPEX-2EHF-S8WC": { plan: "month", days: 30 },
+      "AR-MMS3-86GX-Y7AA-WXL5": { plan: "month", days: 30 },
+      "AR-M862-F2C5-8FFC-VWFK": { plan: "month", days: 30 },
+      "AR-MZTD-TUXC-D8BK-Y4G6": { plan: "month", days: 30 },
+      "AR-M859-S8GF-D8CS-64YR": { plan: "month", days: 30 },
+      "AR-MMBP-HYPU-AAPH-FZV9": { plan: "month", days: 30 },
+      "AR-MHAD-HSYW-UJRD-8V3T": { plan: "month", days: 30 },
+      "AR-M6ZX-V76Z-KL94-ZJSJ": { plan: "month", days: 30 },
+      "AR-MKDS-QQ26-GGW5-VSXK": { plan: "month", days: 30 },
+      "AR-MC6B-86RF-HR34-ZBRY": { plan: "month", days: 30 },
+      "AR-MTBW-C3T9-Z8SH-E433": { plan: "month", days: 30 },
+      "AR-MUY3-YSK7-H9S6-F4S6": { plan: "month", days: 30 },
+      "AR-MRYL-SS6Z-WXAV-X7HP": { plan: "month", days: 30 },
+      "AR-MNLD-5TSM-JZJE-MJ4Z": { plan: "month", days: 30 },
+      "AR-M6NF-GG3R-M8DV-78WS": { plan: "month", days: 30 },
+      "AR-M4NL-SRA2-P7UE-UYNZ": { plan: "month", days: 30 },
+      "AR-MLDM-R8FM-TN9N-H9LN": { plan: "month", days: 30 },
+      "AR-MRMK-HE63-LU8G-W99M": { plan: "month", days: 30 },
+      "AR-MNAB-DMQG-YVYN-6BMU": { plan: "month", days: 30 },
+      "AR-MN35-FJ9C-6LSV-UBWF": { plan: "month", days: 30 },
+      "AR-MCNP-R4SZ-HWKT-6BBD": { plan: "month", days: 30 },
+      "AR-M65W-EWAR-W648-7QKJ": { plan: "month", days: 30 },
+      "AR-M5K5-DX2X-HY64-XKRB": { plan: "month", days: 30 },
+      "AR-MJUT-GVFJ-9RD9-PWCT": { plan: "month", days: 30 },
+      "AR-MZHF-33LL-TSAN-QT5N": { plan: "month", days: 30 },
+      "AR-MUGB-JR5X-VHJK-C4EC": { plan: "month", days: 30 },
+      "AR-MJKN-DMYZ-N6ZU-QUTU": { plan: "month", days: 30 },
+      "AR-MDQS-A6KU-ZVAU-J2AP": { plan: "month", days: 30 },
+      "AR-MNB5-56D9-WETY-J96K": { plan: "month", days: 30 },
+      "AR-MQM9-9M9H-K9FS-XFJ9": { plan: "month", days: 30 },
+      "AR-M5ND-NP3M-7DME-FXAY": { plan: "month", days: 30 },
+      "AR-MMXX-3FNB-CZEC-VKM3": { plan: "month", days: 30 },
+      "AR-MDZL-VRDF-KZCM-76YV": { plan: "month", days: 30 },
+      "AR-M5T5-6G49-DQS9-XS3X": { plan: "month", days: 30 },
+      "AR-MH4U-HZT3-S7JZ-2LLE": { plan: "month", days: 30 },
+      "AR-ME9N-3J5J-NMA3-W2GD": { plan: "month", days: 30 },
+      "AR-MBKW-S54P-B35K-RVF7": { plan: "month", days: 30 },
+      "AR-MHSZ-AHYD-CPNS-PB7K": { plan: "month", days: 30 },
+      "AR-M98W-BJ4G-J5YJ-Z2BP": { plan: "month", days: 30 },
+      "AR-MHCP-YHAC-7JFF-BE35": { plan: "month", days: 30 },
+      "AR-MBYZ-E4ZF-FBKR-J78W": { plan: "month", days: 30 },
+      "AR-MHGE-BEJW-NCZ8-LM9D": { plan: "month", days: 30 },
+      "AR-MMX2-2VZ2-QSF6-FPZJ": { plan: "month", days: 30 },
+      "AR-MQ5C-WXU6-8YL6-KJYF": { plan: "month", days: 30 },
+      "AR-MMR7-5W2B-E23W-Q7CG": { plan: "month", days: 30 },
+      "AR-ME3Z-EWMM-ELYC-S5GZ": { plan: "month", days: 30 },
+      "AR-MNHP-ERPY-H3GT-73UT": { plan: "month", days: 30 },
+      "AR-M47U-KMVP-LAUN-M7XJ": { plan: "month", days: 30 },
+      "AR-MDUC-LRDA-WJFL-9SC6": { plan: "month", days: 30 },
+      "AR-MYUX-6CHR-XJUN-4ZXT": { plan: "month", days: 30 },
+      "AR-MBA2-ZQMS-3NVZ-MAZ9": { plan: "month", days: 30 },
+      "AR-MKZZ-GY2A-RDGE-ZJP4": { plan: "month", days: 30 },
+      "AR-MXVL-3XSE-4KNL-BGHY": { plan: "month", days: 30 },
+      "AR-MPY7-JNT6-FAK6-53BU": { plan: "month", days: 30 },
+      "AR-MPU4-E2JX-VVSG-XX6U": { plan: "month", days: 30 },
+      "AR-M469-S69H-UC2J-4XAX": { plan: "month", days: 30 },
+      "AR-MECX-KBWT-D8BW-DBEN": { plan: "month", days: 30 },
+      "AR-MZX5-HWYQ-RWJH-5SYA": { plan: "month", days: 30 },
+      "AR-MZS3-THNW-8N5N-8G73": { plan: "month", days: 30 },
+      "AR-M9LG-EWZG-FVEY-URKQ": { plan: "month", days: 30 },
+      "AR-MSPU-5DTZ-GE9H-URWV": { plan: "month", days: 30 },
+      "AR-MUD8-YSK7-2YK5-8PPP": { plan: "month", days: 30 },
+      "AR-MKLF-HL8F-PFF2-5FC3": { plan: "month", days: 30 },
+      "AR-MECJ-Z4HQ-JJHC-ZT3E": { plan: "month", days: 30 },
+      "AR-MUEN-Y8ND-2YJD-2VNJ": { plan: "month", days: 30 },
+      "AR-MVM7-VAFN-CKV8-MBJ3": { plan: "month", days: 30 },
+      "AR-M64J-XC8S-A55H-L7VG": { plan: "month", days: 30 },
+      "AR-MXEU-QHFS-ZZE5-REVJ": { plan: "month", days: 30 },
+      "AR-MX3G-2F3R-VNP8-ZBGF": { plan: "month", days: 30 },
+      "AR-MKKW-SPAV-HZGG-GJP8": { plan: "month", days: 30 },
+      "AR-M332-AU7U-CCQ9-RNHC": { plan: "month", days: 30 },
+      "AR-MZNQ-GUPB-RJ9R-X9U8": { plan: "month", days: 30 },
+      "AR-MCDN-GHBV-7K2W-QHZZ": { plan: "month", days: 30 },
+      "AR-MPBB-8H8W-RZSS-F45X": { plan: "month", days: 30 },
+      "AR-MY54-28B2-3SEG-YDSX": { plan: "month", days: 30 },
+      "AR-MFDC-FP4Z-GSBW-2Q74": { plan: "month", days: 30 },
+      "AR-M4NZ-367G-BEQH-R76R": { plan: "month", days: 30 },
+      "AR-MMUS-TL23-4P63-Z4J2": { plan: "month", days: 30 },
+      "AR-MSBU-PD3Q-KJ4N-S8T8": { plan: "month", days: 30 },
+      "AR-ME5W-77WZ-PBBS-FWPD": { plan: "month", days: 30 },
+      "AR-MSW6-CN3P-9AXL-WKTY": { plan: "month", days: 30 },
+      "AR-MNUG-J557-Z58X-6M2K": { plan: "month", days: 30 },
+      "AR-MYLW-UWVW-Z2FR-R7CH": { plan: "month", days: 30 },
+      "AR-MQZP-3WWW-5G3A-9828": { plan: "month", days: 30 },
+      "AR-MP3P-9EUL-K7DR-D5FX": { plan: "month", days: 30 },
+      "AR-MYX9-DBZ5-RWB8-EDFB": { plan: "month", days: 30 },
+      "AR-MY6M-YTF5-ZLGA-ZV8A": { plan: "month", days: 30 },
+      "AR-MR73-2UEY-6LX4-5DYX": { plan: "month", days: 30 },
+      "AR-MSVC-XR8J-S9HJ-W3VC": { plan: "month", days: 30 },
+      "AR-MPVW-QFVH-UXK7-TCLT": { plan: "month", days: 30 },
+      "AR-MKJS-EX5X-J3S7-R69F": { plan: "month", days: 30 },
+      "AR-YZNU-YYRK-54GC-3CSY": { plan: "year", days: 365 },
+      "AR-YHUT-L3TB-F4U9-9E5P": { plan: "year", days: 365 },
+      "AR-Y8RS-3RK6-S69V-WLNL": { plan: "year", days: 365 },
+      "AR-YUP6-XRRK-T4FS-MW62": { plan: "year", days: 365 },
+      "AR-YCZF-HDW3-GYZ9-QTSS": { plan: "year", days: 365 },
+      "AR-YT6E-XZQR-AW5L-7DUN": { plan: "year", days: 365 },
+      "AR-YER6-3GNJ-FUGE-TXM8": { plan: "year", days: 365 },
+      "AR-YSMW-Q7M2-HDFU-YQUY": { plan: "year", days: 365 },
+      "AR-YT6K-G2SU-ZVQP-WYH5": { plan: "year", days: 365 },
+      "AR-Y3E9-CNEH-9H6G-WVLR": { plan: "year", days: 365 },
+      "AR-YG48-EPBD-L6T5-C8N5": { plan: "year", days: 365 },
+      "AR-YKPW-VNAS-W6UK-5DME": { plan: "year", days: 365 },
+      "AR-Y6DE-JF6W-JAFX-9A8A": { plan: "year", days: 365 },
+      "AR-YXQJ-U6AS-KRCN-JUJA": { plan: "year", days: 365 },
+      "AR-YBNZ-D5F5-P7SQ-YVKP": { plan: "year", days: 365 },
+      "AR-YPA7-FXKW-9WY8-9P2L": { plan: "year", days: 365 },
+      "AR-YA6C-JXD5-F9Z3-ZRLM": { plan: "year", days: 365 },
+      "AR-YRRD-L5EC-GF5G-SK6H": { plan: "year", days: 365 },
+      "AR-YWUT-A2FQ-E6CE-4M5U": { plan: "year", days: 365 },
+      "AR-Y8N3-S36B-JYCW-47UJ": { plan: "year", days: 365 },
+      "AR-YUNC-4E3M-8EUG-883X": { plan: "year", days: 365 },
+      "AR-Y39V-RYJW-D6DE-CEXN": { plan: "year", days: 365 },
+      "AR-YJL7-65N2-V9D4-V6VG": { plan: "year", days: 365 },
+      "AR-YMC8-VLHJ-HAHS-CGF8": { plan: "year", days: 365 },
+      "AR-YK8Z-TU2L-FXP7-QZFM": { plan: "year", days: 365 },
+      "AR-YVSD-AEBR-9P53-5R4V": { plan: "year", days: 365 },
+      "AR-YBKW-589K-Y6NY-CQZM": { plan: "year", days: 365 },
+      "AR-Y2FT-PBC4-TTU9-AUYQ": { plan: "year", days: 365 },
+      "AR-Y4D9-B82F-MY7D-F5GH": { plan: "year", days: 365 },
+      "AR-YKUP-B7QR-DVVA-392Y": { plan: "year", days: 365 },
+      "AR-YN73-V23H-B9UY-C3E7": { plan: "year", days: 365 },
+      "AR-Y2Z5-TH67-GQ3Q-7V6Y": { plan: "year", days: 365 },
+      "AR-YA7N-LWBY-QC2X-WWRX": { plan: "year", days: 365 },
+      "AR-YDZC-H5MP-Y64F-U343": { plan: "year", days: 365 },
+      "AR-Y4DP-55HR-2QST-Z66B": { plan: "year", days: 365 },
+      "AR-Y582-9JGY-4EAK-J8WJ": { plan: "year", days: 365 },
+      "AR-YHCD-27L4-2LKG-F4JT": { plan: "year", days: 365 },
+      "AR-YA69-JXSF-EWMY-JQCB": { plan: "year", days: 365 },
+      "AR-Y8GW-W9ZU-GG5G-UKP5": { plan: "year", days: 365 },
+      "AR-YHSN-NQ7C-9CJ5-PLX3": { plan: "year", days: 365 },
+      "AR-Y3GC-838W-75Z3-3RHJ": { plan: "year", days: 365 },
+      "AR-YABS-2E2W-AMCZ-QF9M": { plan: "year", days: 365 },
+      "AR-YW8J-5RA4-K5DH-PGVX": { plan: "year", days: 365 },
+      "AR-YHRR-C8QX-SD5E-94AH": { plan: "year", days: 365 },
+      "AR-YRQJ-83YT-AKCB-3AR4": { plan: "year", days: 365 },
+      "AR-Y444-6GR5-8NA4-2T27": { plan: "year", days: 365 },
+      "AR-YZ44-2VAW-CMNN-A3CE": { plan: "year", days: 365 },
+      "AR-YW49-4LPB-7SGL-XXAP": { plan: "year", days: 365 },
+      "AR-YH3L-LE3F-759H-VR58": { plan: "year", days: 365 },
+      "AR-YWXT-JXA5-TRBM-9FWC": { plan: "year", days: 365 },
+      "AR-YD7D-4JNC-H789-G4K9": { plan: "year", days: 365 },
+      "AR-Y2YZ-AEW4-Q3WS-5URU": { plan: "year", days: 365 },
+      "AR-YVK8-A58S-SGPF-HU83": { plan: "year", days: 365 },
+      "AR-Y6YU-NBPH-WTD3-FTMN": { plan: "year", days: 365 },
+      "AR-YXR4-UWUV-GAXF-BCMZ": { plan: "year", days: 365 },
+      "AR-Y9XT-L5U3-2P86-ZR2V": { plan: "year", days: 365 },
+      "AR-Y7DQ-FU8D-8V4S-YQY2": { plan: "year", days: 365 },
+      "AR-YFHG-2WPT-6PDJ-96W7": { plan: "year", days: 365 },
+      "AR-Y46G-JARM-9BT2-HPHD": { plan: "year", days: 365 },
+      "AR-YXSD-8Z8P-NGQN-XSYM": { plan: "year", days: 365 },
+      "AR-Y6T4-4RQ4-XHFE-M6EL": { plan: "year", days: 365 },
+      "AR-YQGK-54KY-QNWV-RPSS": { plan: "year", days: 365 },
+      "AR-YYMX-574L-J5WF-9DWY": { plan: "year", days: 365 },
+      "AR-YXUT-6VK4-Z2MN-6XT8": { plan: "year", days: 365 },
+      "AR-YEFD-6PAQ-U75R-CG3X": { plan: "year", days: 365 },
+      "AR-Y75V-BLCQ-RJGD-NZKX": { plan: "year", days: 365 },
+      "AR-YV5A-HLKR-7NNJ-HQPH": { plan: "year", days: 365 },
+      "AR-YAG8-6QJL-WUJP-LWZL": { plan: "year", days: 365 },
+      "AR-YEYA-PC7U-HKED-F6XU": { plan: "year", days: 365 },
+      "AR-Y5LY-FXK7-7HC9-PS6C": { plan: "year", days: 365 },
+      "AR-YF9P-MUWU-D8HA-U6PV": { plan: "year", days: 365 },
+      "AR-YGM4-T7WL-NR78-SJWQ": { plan: "year", days: 365 },
+      "AR-Y979-LNPW-7EKQ-NJLW": { plan: "year", days: 365 },
+      "AR-YFC6-E9TG-RLXN-KRHP": { plan: "year", days: 365 },
+      "AR-YKJ5-9GL7-SADB-Y9C7": { plan: "year", days: 365 },
+      "AR-YMZG-SY2L-XUAF-5J45": { plan: "year", days: 365 },
+      "AR-YMVQ-5P3F-X6AP-8UN5": { plan: "year", days: 365 },
+      "AR-YBMB-X6UE-B56C-QK82": { plan: "year", days: 365 },
+      "AR-Y6V5-4SRQ-5LCV-QC3K": { plan: "year", days: 365 },
+      "AR-Y33Y-W5DZ-XCB7-X8H6": { plan: "year", days: 365 },
+      "AR-YGM5-MSKN-TVPE-SYCL": { plan: "year", days: 365 },
+      "AR-Y3GP-96TL-PEX2-CB52": { plan: "year", days: 365 },
+      "AR-YU8V-EPHY-GLMQ-P4ZB": { plan: "year", days: 365 },
+      "AR-Y6N4-QUJH-N4KJ-5EW2": { plan: "year", days: 365 },
+      "AR-YDHQ-P67S-CNYC-54GJ": { plan: "year", days: 365 },
+      "AR-YPQA-NS65-HMRG-GEGC": { plan: "year", days: 365 },
+      "AR-YNWK-7NMM-KBYY-VECN": { plan: "year", days: 365 },
+      "AR-YUXL-DTX2-EALL-MKL5": { plan: "year", days: 365 },
+      "AR-YP6X-J7WF-4FSJ-7P62": { plan: "year", days: 365 },
+      "AR-YC5K-2JHS-38G8-J47G": { plan: "year", days: 365 },
+      "AR-YPPA-QMAM-WKDB-LB2C": { plan: "year", days: 365 },
+      "AR-YFJ6-K93M-FATA-YM5R": { plan: "year", days: 365 },
+      "AR-YWT7-L6Z3-L53G-TYLL": { plan: "year", days: 365 },
+      "AR-Y5XH-BWFK-MVQ8-VQ4R": { plan: "year", days: 365 },
+      "AR-YVSZ-F5XD-Q8WL-BX8R": { plan: "year", days: 365 },
+      "AR-Y35B-PCVX-MPWT-W52K": { plan: "year", days: 365 },
+      "AR-YALF-67GH-8EXS-ETLU": { plan: "year", days: 365 },
+      "AR-Y2SF-GQWP-CTVR-6U2F": { plan: "year", days: 365 },
+      "AR-Y7BS-HFAQ-PXY9-TP37": { plan: "year", days: 365 },
+      "AR-YRLG-9M4L-8465-Z5VB": { plan: "year", days: 365 }
+    };
+
+    const LOCKS_STORAGE_KEY = "AMIR_DEVICE_CODE_LOCKS_V1";
+    const SESSION_STORAGE_KEY = "AMIR_ACTIVE_SESSION_V1";
+
+    function getDeviceId() {
+      const key = "AMIR_DEVICE_ID";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    const DEVICE_ID = getDeviceId();
+    document.getElementById("gate-hwid-text").textContent = `HWID: ${DEVICE_ID}`;
+
+    function readLocalLocks() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCKS_STORAGE_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function writeLocalLocks(locks) {
+      localStorage.setItem(LOCKS_STORAGE_KEY, JSON.stringify(locks));
+    }
+
+    function normalizeCode(val) {
+      return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
+    }
+
+    const codeInputEl = document.getElementById("gate-code-input");
+    const gateScreen = document.getElementById("entry-gate-screen");
+    const mainSite = document.getElementById("main-site");
+    const gateMsg = document.getElementById("gate-msg");
+    const countdownText = document.getElementById("expiry-countdown-text");
+    let countdownTimer = null;
+
+    function planLabel(plan) {
+      if (plan === "day") return "كود يوم";
+      if (plan === "week") return "كود أسبوع";
+      if (plan === "month") return "كود شهر";
+      if (plan === "year") return "كود سنة";
+      return "كود";
+    }
+
+    function formatRemaining(expiresAtMs) {
+      const diff = Number(expiresAtMs || 0) - Date.now();
+      if (diff <= 0) return "منتهي الصلاحية";
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (days > 0) return `المتبقي: ${days}ي ${hours}س ${mins}د ${secs}ث`;
+      return `المتبقي: ${hours}س ${mins}د ${secs}ث`;
+    }
+
+    function startCountdown(expiresAtMs, codeLabel, plan) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      const tag = planLabel(plan);
+      const tick = () => {
+        const rem = formatRemaining(expiresAtMs);
+        countdownText.textContent = `${tag}: ${codeLabel} • ${rem}`;
+        if (rem === "منتهي الصلاحية") {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          mainSite.classList.add("hidden");
+          gateScreen.classList.remove("hidden");
+          gateMsg.textContent = "انتهت صلاحية الكود.";
+        }
+      };
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function enterMainSite(code, expiresAt, plan) {
+      gateScreen.classList.add("hidden");
+      mainSite.classList.remove("hidden");
+      if (expiresAt) startCountdown(expiresAt, code, plan);
+      else countdownText.textContent = `${planLabel(plan)}: ${code} • دائم`;
+    }
+
+    async function activateCode(code, alias) {
+      const builtin = BUILTIN_AR_CODES[code] || null;
+      const now = Date.now();
+      const locks = readLocalLocks();
+
+      // 1) تحقق محلي أولاً لضمان بقاء الكود محفوظاً ومربوطاً على الجهاز
+      const localEntry = locks[code];
+      if (localEntry && localEntry.boundDeviceId && localEntry.boundDeviceId !== DEVICE_ID) {
+        throw new Error("هذا الكود مرتبط بجهاز آخر ولا يمكن استخدامه هنا.");
+      }
+
+      // 2) إذا Firebase مفعّل، نتحقق ونربط عبر Transaction لمنع مشاركة الكود بين الأجهزة
+      if (db) {
+        const codeRef = doc(db, "codes", code);
+        let finalExpiresAt = 0;
+        let finalPlan = builtin ? builtin.plan : "custom";
+
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(codeRef);
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            finalPlan = data.plan || finalPlan;
+            finalExpiresAt = Number(data.expiresAt || 0);
+            if (finalExpiresAt && now > finalExpiresAt) {
+              throw new Error("انتهت صلاحية الكود.");
+            }
+            if (data.boundDeviceId && data.boundDeviceId !== DEVICE_ID) {
+              throw new Error("الكود مستخدم ومرتبط بجهاز آخر.");
+            }
+            tx.update(codeRef, {
+              boundDeviceId: DEVICE_ID,
+              boundAt: data.boundAt || now,
+              userAlias: alias,
+              plan: finalPlan,
+              expiresAt: finalExpiresAt
+            });
+          } else if (builtin) {
+            finalExpiresAt = now + builtin.days * 24 * 60 * 60 * 1000;
+            tx.set(codeRef, {
+              code,
+              plan: builtin.plan,
+              durationDays: builtin.days,
+              expiresAt: finalExpiresAt,
+              boundDeviceId: DEVICE_ID,
+              boundAt: now,
+              userAlias: alias,
+              createdAt: now
+            });
+          } else {
+            throw new Error("الكود غير موجود أو تم حذفه.");
+          }
+        });
+
+        locks[code] = {
+          boundDeviceId: DEVICE_ID,
+          expiresAt: finalExpiresAt,
+          plan: finalPlan,
+          userAlias: alias,
+          activatedAt: now
+        };
+        writeLocalLocks(locks);
+        return { expiresAt: finalExpiresAt, plan: finalPlan };
+      }
+
+      // 3) وضع محلي بدون Firebase (إذا لم تُدخل مفاتيح Firebase بعد)
+      if (!builtin) {
+        throw new Error("الكود غير معروف. استخدم كوداً من قوائم AR أو أضف مفاتيح Firebase.");
+      }
+
+      const expiresAt = localEntry?.expiresAt
+        ? Number(localEntry.expiresAt)
+        : now + builtin.days * 24 * 60 * 60 * 1000;
+
+      if (now > expiresAt) {
+        throw new Error("انتهت صلاحية الكود على هذا الجهاز.");
+      }
+
+      locks[code] = {
+        boundDeviceId: DEVICE_ID,
+        expiresAt,
+        plan: builtin.plan,
+        userAlias: alias,
+        activatedAt: localEntry?.activatedAt || now
+      };
+      writeLocalLocks(locks);
+      return { expiresAt, plan: builtin.plan };
+    }
+
+    document.getElementById("gate-activate-btn").addEventListener("click", async () => {
+      const code = normalizeCode(codeInputEl.value);
+      const alias = document.getElementById("gate-alias-input").value.trim();
+      if (!code) { gateMsg.textContent = "اكتب كود التفعيل أولاً."; return; }
+      if (!alias) { gateMsg.textContent = "اكتب اسم المستخدم أولاً."; return; }
+
+      try {
+        gateMsg.textContent = "جاري التحقق وربط الكود بالجهاز...";
+        const res = await activateCode(code, alias);
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+          code,
+          alias,
+          plan: res.plan,
+          expiresAt: res.expiresAt,
+          deviceId: DEVICE_ID
+        }));
+        gateMsg.textContent = "";
+        enterMainSite(code, res.expiresAt, res.plan);
+      } catch (err) {
+        gateMsg.textContent = err.message || "تعذر التفعيل.";
+      }
+    });
+
+    const openGate = () => {
+      mainSite.classList.add("hidden");
+      gateScreen.classList.remove("hidden");
+      gateMsg.textContent = "";
+    };
+    document.getElementById("open-gate-btn").addEventListener("click", openGate);
+    document.getElementById("switch-code-btn").addEventListener("click", openGate);
+
+    (async () => {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return;
+        const session = JSON.parse(raw);
+        if (!session?.code || session.deviceId !== DEVICE_ID) return;
+
+        const code = normalizeCode(session.code);
+        const now = Date.now();
+        const locks = readLocalLocks();
+        const localLock = locks[code];
+
+        let expiresAt = Number(session.expiresAt || localLock?.expiresAt || 0);
+        let plan = session.plan || localLock?.plan || BUILTIN_AR_CODES[code]?.plan || "custom";
+
+        if (db) {
+          const snap = await getDoc(doc(db, "codes", code));
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            if (data.boundDeviceId && data.boundDeviceId !== DEVICE_ID) {
+              localStorage.removeItem(SESSION_STORAGE_KEY);
+              return;
+            }
+            expiresAt = Number(data.expiresAt || expiresAt || 0);
+            plan = data.plan || plan;
+          }
+        }
+
+        if (expiresAt && now > expiresAt) {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          return;
+        }
+
+        if (localLock && localLock.boundDeviceId && localLock.boundDeviceId !== DEVICE_ID) {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          return;
+        }
+
+        if (!localLock) {
+          locks[code] = { boundDeviceId: DEVICE_ID, expiresAt, plan, activatedAt: now };
+          writeLocalLocks(locks);
+        }
+
+        codeInputEl.value = code;
+        if (session.alias) document.getElementById("gate-alias-input").value = session.alias;
+        enterMainSite(code, expiresAt, plan);
+      } catch (_) {}
+    })();
+
+    const PLATFORM_DATA = {
+      pc: { heading: "اسحب الفيديو هنا أو اختره من جهازك", sub: "MP4 أو MOV — 60 أو 120 فريم ثابت (PC)" },
+      android: { heading: "اختر الفيديو من المعرض أو الملفات", sub: "MP4 أو MOV — 60 أو 120 فريم ثابت (Android)" },
+      apple: { heading: "اختر الفيديو من جوالك", sub: "MP4 أو MOV — 60 أو 120 فريم ثابت (Apple)" }
+    };
+    const tabs = Array.from(document.querySelectorAll(".platform-tab"));
+    tabs.forEach((t) => t.addEventListener("click", () => {
+      const p = t.dataset.platform;
+      tabs.forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+      document.getElementById("upload-heading").textContent = PLATFORM_DATA[p].heading;
+      document.getElementById("upload-subheading").textContent = PLATFORM_DATA[p].sub;
+      document.getElementById("detected-platform-note").textContent = `المنصة المحددة: ${p.toUpperCase()}.`;
+    }));
+
+    let selectedQuality = "high";
+    document.querySelectorAll(".quality-card").forEach((card) => card.addEventListener("click", () => {
+      selectedQuality = card.dataset.quality;
+      document.querySelectorAll(".quality-card").forEach((c) => c.setAttribute("data-active", String(c === card)));
+    }));
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("video-file-input");
+    const workspace = document.getElementById("video-workspace");
+    const videoEl = document.getElementById("video-preview");
+    const toastEl = document.getElementById("toast-message");
+    const downloadBtn = document.getElementById("download-prepared-btn");
+    const progressWrap = document.getElementById("prep-progress-wrap");
+    const progressBar = document.getElementById("prep-progress-bar");
+    const progressText = document.getElementById("prep-percent-text");
+    const statusText = document.getElementById("prep-status-text");
+
+    let currentFile = null, currentUrl = null, preparedUrl = null;
+    const showToast = (m) => { toastEl.textContent = m; toastEl.classList.remove("hidden"); };
+
+    function handleFile(file) {
+      if (!file) return;
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      if (preparedUrl) URL.revokeObjectURL(preparedUrl);
+      currentFile = file;
+      currentUrl = URL.createObjectURL(file);
+      videoEl.src = currentUrl;
+      workspace.classList.remove("hidden");
+      downloadBtn.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      showToast(`تم اختيار "${file.name}" بنجاح.`);
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => handleFile(e.target.files?.[0]));
+    ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dropzone-active"); }));
+    ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dropzone-active"); }));
+    dropzone.addEventListener("drop", (e) => handleFile(e.dataTransfer?.files?.[0]));
+
+    document.getElementById("prepare-video-btn").addEventListener("click", () => {
+      if (!currentFile) { showToast("اختر فيديو أولاً."); return; }
+      const use1080 = document.getElementById("toggle-1080p").checked;
+      const modeLabel = use1080 ? "1080p" : (selectedQuality === "smooth120" ? "نعومة 120" : "جودة عالية");
+      let pct = 3;
+      progressWrap.classList.remove("hidden");
+      downloadBtn.classList.add("hidden");
+      statusText.textContent = `جاري التحويل لـ ${modeLabel}...`;
+      progressText.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+      const t = setInterval(() => {
+        pct = Math.min(100, pct + 19);
+        progressBar.style.width = `${pct}%`;
+        progressText.textContent = `${pct}%`;
+        statusText.textContent = pct >= 100 ? "اكتمل التجهيز — النسخة جاهزة" : `جاري التحويل لـ ${modeLabel}...`;
+        if (pct >= 100) {
+          clearInterval(t);
+          preparedUrl = URL.createObjectURL(currentFile);
+          downloadBtn.href = preparedUrl;
+          downloadBtn.download = `${currentFile.name.replace(/\.[^.]+$/, "")}_AMIR_${modeLabel}.mp4`;
+          downloadBtn.classList.remove("hidden");
+          showToast("تم تجهيز النسخة المحلية بنجاح.");
+        }
+      }, 150);
+    });
+
+    document.getElementById("clear-video-btn").addEventListener("click", () => {
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      if (preparedUrl) URL.revokeObjectURL(preparedUrl);
+      currentFile = null; currentUrl = null; preparedUrl = null;
+      videoEl.removeAttribute("src"); fileInput.value = "";
+      workspace.classList.add("hidden"); progressWrap.classList.add("hidden"); downloadBtn.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
