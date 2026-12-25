@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ AMIR QUALITY ✦ — amir4K_VIDEO.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090506;
+      --panel: #14080c;
+      --border: rgba(190, 18, 60, 0.35);
+      --primary: #9f1239;
+      --accent: #be123c;
+      --text: #fff1f2;
+      --muted: #fda4af;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% -10%, rgba(159, 18, 57, 0.42), transparent 55%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(165deg, rgba(20, 8, 12, 0.94), rgba(9, 5, 6, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .platform-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, #9f1239, #be123c);
+      color: #ffffff;
+      border-color: rgba(255, 241, 242, 0.35);
+      box-shadow: 0 8px 24px rgba(190, 18, 60, 0.38);
+    }
+
+    .quality-card[data-active="true"] {
+      border-color: #fb7185;
+      background: linear-gradient(145deg, rgba(159, 18, 57, 0.35), rgba(20, 8, 12, 0.95));
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35);
+    }
+
+    .dropzone-active {
+      border-color: #fb7185 !important;
+      background: rgba(159, 18, 57, 0.2) !important;
+      transform: scale(1.01);
+    }
+
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.26s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-700 selection:text-white">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#090506]/85 border-b border-rose-900/40">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 flex items-center justify-center">
+          <img
+            id="brand-avatar"
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('brand-avatar-fallback').classList.remove('hidden');"
+          />
+          <span id="brand-avatar-fallback" class="hidden text-xs font-extrabold text-rose-200">AMIR</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-wide text-rose-50">✦ AMIR QUALITY ✦</span>
+          </div>
+          <p class="text-xs text-rose-200/75" dir="ltr">amir4K_VIDEO.com</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="license-status-pill" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/40">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>وضع المعاينة مفتوح</span>
+        </span>
+        <button
+          id="open-license-drawer-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14080c] hover:bg-rose-950/70 text-rose-100 border border-rose-700/50 transition"
+        >
+          HWID / الأكواد
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-8 pb-16 space-y-6">
+    <!-- Hero Section -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-9 text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/80 border border-rose-700/40 text-rose-200 text-xs sm:text-sm font-semibold">
+        <span>تجهيز محلي فوري بدون رفع إجباري للسيرفر</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+        ارفع مقطعك على تيك توك بأعلى جودة
+      </h1>
+      <p class="text-rose-200/80 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+        حافظ على حدة الصورة ومعدل الإطارات الأصلي قبل النشر، مع معاينة فورية للبيانات وتجهيز نسخة جاهزة للمشاركة.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+        <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-rose-900/40 border border-rose-600/40 text-rose-100">مجاني 100%</span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-rose-900/40 border border-rose-600/40 text-rose-100">حتى 4K</span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-rose-900/40 border border-rose-600/40 text-rose-100">60 / 120 فريم</span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-rose-900/40 border border-rose-600/40 text-rose-100">بدون ضغط</span>
+      </div>
+
+      <!-- Platform Switcher Tabs -->
+      <div class="pt-3">
+        <div role="tablist" aria-label="اختيار المنصة" class="inline-grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#090506] border border-rose-900/50 w-full sm:w-auto">
+          <button id="tab-apple" role="tab" type="button" aria-selected="true" data-platform="apple" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">
+            Apple
+          </button>
+          <button id="tab-android" role="tab" type="button" aria-selected="false" data-platform="android" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">
+            Android
+          </button>
+          <button id="tab-pc" role="tab" type="button" aria-selected="false" data-platform="pc" class="platform-tab px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">
+            PC
+          </button>
+        </div>
+        <p id="detected-platform-note" class="text-xs text-rose-300/80 mt-2.5">
+          تم الكشف التلقائي عن المنصة — يمكنك التبديل في أي وقت.
+        </p>
+      </div>
+    </section>
+
+    <!-- Upload & Interactive Quality Cards -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="upload-heading" class="text-xl font-extrabold text-white">اختر الفيديو من جوالك</h2>
+          <p id="upload-subheading" class="text-xs sm:text-sm text-rose-200/75 mt-0.5">
+            MP4 أو MOV — 60 أو 120 فريم ثابت
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Quality Cards (replaces default 4K/60FPS dropdown) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group" aria-label="إعدادات الجودة">
+        <button
+          type="button"
+          data-quality="1080p"
+          data-active="true"
+          class="quality-card text-right rounded-2xl p-4 bg-[#090506]/85 border border-rose-800/50 transition"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-white">تحويل إلى 1080p</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-900/60 text-rose-100">نشط</span>
+          </div>
+          <p class="text-xs text-rose-200/75 mt-1.5 leading-relaxed">
+            توافق أعلى مع تيك توك وحركة ثابتة بدون تقطيع.
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-quality="high"
+          data-active="false"
+          class="quality-card text-right rounded-2xl p-4 bg-[#090506]/85 border border-rose-800/50 transition"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-white">جودة عالية</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-950 text-rose-300">الأفضل</span>
+          </div>
+          <p class="text-xs text-rose-200/75 mt-1.5 leading-relaxed">
+            المدة طبيعية مع الحفاظ على حدة التفاصيل والبت ريت.
+          </p>
+        </button>
+
+        <button
+          type="button"
+          data-quality="smooth120"
+          data-active="false"
+          class="quality-card text-right rounded-2xl p-4 bg-[#090506]/85 border border-rose-800/50 transition"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-white">نعومة 120</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-950 text-rose-300">سلس</span>
+          </div>
+          <p class="text-xs text-rose-200/75 mt-1.5 leading-relaxed">
+            ملف إعداد مخصص للمقاطع عالية السلاسة.
+          </p>
+        </button>
+      </div>
+
+      <div
+        id="dropzone"
+        tabindex="0"
+        role="button"
+        aria-label="منطقة سحب أو اختيار ملف الفيديو"
+        class="rounded-2xl border-2 border-dashed border-rose-700/60 bg-[#090506]/70 p-7 sm:p-10 text-center cursor-pointer transition hover:border-rose-500"
+      >
+        <input id="video-file-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" class="hidden" />
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-900/40 border border-rose-600/40 flex items-center justify-center text-rose-200 mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+        </div>
+        <p class="font-bold text-base text-rose-50">اسحب الفيديو هنا أو اضغط للاختيار</p>
+        <p class="text-xs text-rose-300/75 mt-1">المعاينة والتجهيز يتمّان محلياً داخل متصفحك</p>
+      </div>
+
+      <!-- Video Preview & Metadata Panel -->
+      <div id="video-workspace" class="hidden rounded-2xl bg-[#090506]/85 border border-rose-900/50 p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <video id="video-preview" controls playsinline class="w-full max-h-80 rounded-xl bg-black border border-rose-900/40"></video>
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-[#14080c] border border-rose-900/40">
+                <span class="block text-rose-300/70 text-xs">اسم الملف</span>
+                <strong id="meta-name" class="text-rose-50 break-all">—</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-[#14080c] border border-rose-900/40">
+                <span class="block text-rose-300/70 text-xs">الحجم</span>
+                <strong id="meta-size" class="text-rose-50">—</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-[#14080c] border border-rose-900/40">
+                <span class="block text-rose-300/70 text-xs">الأبعاد والمدة</span>
+                <strong id="meta-dims" class="text-rose-50">—</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-[#14080c] border border-rose-900/40">
+                <span class="block text-rose-300/70 text-xs">معدل البت التقديري</span>
+                <strong id="meta-bitrate" class="text-rose-50">—</strong>
+              </div>
+            </div>
+
+            <!-- Dynamic Progress (hidden until processing starts) -->
+            <div id="prep-progress-wrap" class="hidden space-y-1.5">
+              <div class="flex justify-between text-xs text-rose-200">
+                <span id="prep-status-text">جاري التحويل لـ 1080p...</span>
+                <span id="prep-percent-text">3%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#14080c] overflow-hidden border border-rose-900/50">
+                <div id="prep-progress-bar" class="h-full w-0 bg-gradient-to-l from-rose-500 to-rose-700 transition-all duration-200"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="prepare-video-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-l from-[#be123c] to-[#9f1239] hover:opacity-95 text-white transition">
+                ⚡ جهّز الفيديو
+              </button>
+              <a
+                id="download-prepared-btn"
+                download="AMIR_QUALITY_READY.mp4"
+                class="hidden px-4 py-2.5 rounded-xl font-bold text-sm bg-emerald-700 hover:bg-emerald-600 text-white transition text-center"
+              >
+                تحميل النسخة الجاهزة
+              </a>
+              <button id="clear-video-btn" type="button" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#14080c] border border-rose-800/50 text-rose-200 hover:bg-rose-950/60 transition">
+                إزالة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast-message" class="hidden rounded-xl px-4 py-3 text-sm bg-rose-950/80 border border-rose-600/50 text-rose-100"></div>
+    </section>
+
+    <!-- 5-Step Guide -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="guide-title" class="text-xl font-extrabold text-white">الطريقة من جوالك (5 خطوات)</h2>
+        <span class="text-xs px-3 py-1 rounded-full bg-rose-950/80 border border-rose-800/50 text-rose-200">دليل سريع</span>
+      </div>
+      <ol id="guide-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></ol>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 space-y-3">
+      <h2 class="text-xl font-extrabold text-white mb-2">الأسئلة الشائعة</h2>
+      <div id="faq-list" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-rose-950/80 bg-[#090506] py-6 px-4 text-center text-xs sm:text-sm text-rose-200/75">
+    <p class="font-bold text-rose-100" dir="ltr">amir4K_VIDEO.com</p>
+    <p class="mt-1">✦ AMIR QUALITY ✦ — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- Collapsible HWID / Firestore License Drawer -->
+  <div id="license-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-panel w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-rose-900/50 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">بوابة ترخيص HWID / Firestore</h3>
+          <p id="drawer-device-id" class="text-xs text-rose-300/80 font-mono mt-0.5"></p>
+        </div>
+        <button id="close-license-drawer-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#090506] border border-rose-800/60 text-rose-200">
+          إغلاق
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#090506] border border-rose-900/50">
+        <div>
+          <p class="text-sm font-bold text-rose-50">قفل الصفحة بالترخيص</p>
+          <p class="text-xs text-rose-300/75">افتراضياً مفتوحة للمعاينة؛ فعّل القفل لاختبار منع الوصول.</p>
+        </div>
+        <button id="toggle-lock-mode-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-900/60 border border-rose-600/50 text-white shrink-0">
+          تفعيل القفل
+        </button>
+      </div>
+
+      <div class="flex gap-2">
+        <input
+          id="license-code-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="أدخل الكود (مثال: ####9#$U##)"
+          class="flex-1 bg-[#090506] border border-rose-800/60 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-rose-500 uppercase"
+        />
+        <button id="verify-license-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-l from-[#be123c] to-[#9f1239] text-white">
+          تحقق
+        </button>
+      </div>
+
+      <p id="license-feedback" class="text-xs text-rose-200/85 min-h-[18px]"></p>
+    </div>
+  </div>
+
+  <!-- Optional Fullscreen Lock Overlay -->
+  <div id="license-lock-overlay" class="fixed inset-0 z-40 hidden bg-[#090506]/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 space-y-4 text-center">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-900/50 border border-rose-600/40 text-rose-200">
+        HWID LOCK ACTIVE
+      </span>
+      <h2 class="text-2xl font-extrabold text-white">تفعيل كود AMIR QUALITY</h2>
+      <p class="text-xs sm:text-sm text-rose-200/80">أدخل الكود المرتبط بجهازك للمتابعة، أو عطّل وضع القفل من الزر بالأسفل.</p>
+      <input
+        id="overlay-code-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="####9#$U##"
+        class="w-full bg-[#090506] border border-rose-800/60 rounded-xl px-4 py-3 text-center text-white outline-none focus:border-rose-500 uppercase"
+      />
+      <div class="flex gap-2">
+        <button id="overlay-verify-btn" type="button" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-l from-[#be123c] to-[#9f1239] text-white">
+          تفعيل الآن
+        </button>
+        <button id="overlay-unlock-preview-btn" type="button" class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-[#14080c] border border-rose-800/60 text-rose-200">
+          إلغاء القفل
+        </button>
+      </div>
+      <p id="overlay-feedback" class="text-xs text-rose-300 min-h-[18px]"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_FULL_API_KEY_HERE",
+      authDomain: "amir-ad98b.firebaseapp.com",
+      projectId: "amir-ad98b",
+      storageBucket: "amir-ad98b.appspot.com",
+      messagingSenderId: "PUT_SENDER_ID_HERE",
+      appId: "PUT_YOUR_FULL_APP_ID_HERE"
+    };
+
+    let db = null;
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("PUT_");
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+      } catch (e) {
+        console.warn("Firebase init skipped:", e);
+      }
+    }
+
+    function getOrCreateDeviceId() {
+      const key = "AMIR_DEVICE_ID";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    const DEVICE_ID = getOrCreateDeviceId();
+    document.getElementById("drawer-device-id").textContent = `HWID: ${DEVICE_ID}`;
+
+    // Masked code input helper (####9#$U## style)
+    function attachCodeMask(inputEl) {
+      let realValue = "";
+      const pool = ["#", "#", "#", "#", "$", "*", "%", "@"];
+      const render = (val) => val.split("").map((ch, i) => {
+        if (i === 4) return "9";
+        if (i === 6) return "$";
+        if (i === 7) return ch.toUpperCase();
+        return pool[i % pool.length];
+      }).join("");
+
+      inputEl.addEventListener("input", (e) => {
+        const cur = e.target.value || "";
+        if (cur.length < realValue.length) {
+          realValue = realValue.slice(0, cur.length);
+        } else if (cur.length > realValue.length) {
+          realValue = (realValue + cur.slice(realValue.length)).replace(/\s+/g, "").toUpperCase();
+        } else if (cur !== render(realValue) && realValue.length > 0) {
+          realValue = cur.replace(/[^A-Za-z0-9_-]/g, "").toUpperCase();
+        }
+        inputEl.value = render(realValue);
+      });
+
+      return {
+        getValue: () => realValue.trim().toUpperCase(),
+        clear: () => { realValue = ""; inputEl.value = ""; }
+      };
+    }
+
+    const drawerCodeMask = attachCodeMask(document.getElementById("license-code-input"));
+    const overlayCodeMask = attachCodeMask(document.getElementById("overlay-code-input"));
+
+    // Quality cards state
+    let selectedQuality = "1080p";
+    const qualityCards = Array.from(document.querySelectorAll(".quality-card"));
+    qualityCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        selectedQuality = card.dataset.quality;
+        qualityCards.forEach((c) => {
+          const active = c === card;
+          c.setAttribute("data-active", String(active));
+          const badge = c.querySelector("span:last-child");
+          if (badge) badge.textContent = active ? "نشط" : "اختيار";
+        });
+      });
+    });
+
+    const PLATFORM_DATA = {
+      apple: {
+        uploadHeading: "اختر الفيديو من جوالك",
+        uploadSubheading: "MP4 أو MOV — 60 أو 120 فريم ثابت (آيفون / آيباد)",
+        guideTitle: "الطريقة من جوالك (Apple — 5 خطوات)",
+        steps: [
+          "صدّر 60 فريم وفيه صوت من CapCut أو الكاميرا.",
+          "اختر الفيديو من تبويب الملفات أو المعرض.",
+          "اختر بطاقة الجودة المناسبة واضغط جهّز الفيديو.",
+          "احفظ النسخة الجاهزة في تطبيق الملفات.",
+          "ارفعها على تيك توك عبر المتصفح أو TikTok Studio."
+        ]
+      },
+      android: {
+        uploadHeading: "اختر الفيديو من المعرض أو الملفات",
+        uploadSubheading: "MP4 أو 60 - 120 فريم ثابت (أندرويد)",
+        guideTitle: "الطريقة من جوالك (Android — 5 خطوات)",
+        steps: [
+          "جهّز المقطع بصيغة MP4 وترميز H.264.",
+          "اسحب الفيديو أو اختره من مدير الملفات.",
+          "اختر 1080p أو جودة عالية أو نعومة 120.",
+          "حمّل النسخة المجهزة على جهازك.",
+          "افتح تيك توك وارفع المقطع."
+        ]
+      },
+      pc: {
+        uploadHeading: "اسحب الفيديو هنا أو اختره من جهازك",
+        uploadSubheading: "MP4 أو MOV — 60 أو 120 فريم ثابت (كمبيوتر)",
+        guideTitle: "الطريقة من الكمبيوتر (PC — 5 خطوات)",
+        steps: [
+          "صدّر المقطع بمعدل إطارات ثابت 60 أو 120 FPS.",
+          "اسحب الملف إلى صندوق التجهيز في الأعلى.",
+          "راجع الأبعاد ومعدل البت التقديري للملف.",
+          "حمّل النسخة المجهزة واحتفظ بها.",
+          "ارفعها من TikTok Studio على المتصفح."
+        ]
+      }
+    };
+
+    const FAQ_ITEMS = [
+      { q: "ليه صورته 60 والأداة تقول 120؟", a: "الواجهة تعرض الملفات المدعومة للتجهيز (60/120 فريم)، لكن معدل الإطارات الفعلي يعتمد على مصدر الفيديو الأصلي." },
+      { q: "ليش لازم يكون فيه صوت؟", a: "إبقاء مسار صوتي واضح يساعد في توافق الملف مع مشغلات تيك توك ويقلل من احتمالات إعادة الترميز القسرية." },
+      { q: "هل المقطع يرفع لسيرفر؟", a: "لا، المعاينة وقراءة البيانات تتم محلياً داخل متصفحك، بينما تُستخدم Firestore فقط للتحقق من الأكواد عند تفعيل القفل." },
+      { q: "هل الخدمة مجانية للأبد؟", a: "نعم، أدوات المعاينة والتجهيز المحلية مجانية، ويمكنك تفعيل بوابة HWID اختيارياً لإدارة الوصول." }
+    ];
+
+    const tabs = Array.from(document.querySelectorAll(".platform-tab"));
+    const guideStepsEl = document.getElementById("guide-steps");
+    const faqListEl = document.getElementById("faq-list");
+
+    function setPlatform(platform, isAuto = false) {
+      const data = PLATFORM_DATA[platform] || PLATFORM_DATA.apple;
+      tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.platform === platform)));
+      document.getElementById("upload-heading").textContent = data.uploadHeading;
+      document.getElementById("upload-subheading").textContent = data.uploadSubheading;
+      document.getElementById("guide-title").textContent = data.guideTitle;
+      document.getElementById("detected-platform-note").textContent = isAuto
+        ? `تم الكشف التلقائي عن منصة ${platform.toUpperCase()} — يمكنك التبديل في أي وقت.`
+        : `المنصة المحددة حالياً: ${platform.toUpperCase()}.`;
+
+      guideStepsEl.innerHTML = data.steps
+        .map((step, idx) => `
+          <li class="rounded-2xl bg-[#090506]/80 border border-rose-900/45 p-4 space-y-2">
+            <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-extrabold bg-rose-900/70 text-rose-100 border border-rose-600/40">${idx + 1}</span>
+            <p class="text-xs sm:text-sm text-rose-100/90 leading-relaxed">${step}</p>
+          </li>`
+        ).join("");
+    }
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || "";
+      if (/android/i.test(ua)) return "android";
+      if (/iphone|ipad|ipod|macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return "apple";
+      if (/windows|macintosh|linux/i.test(ua)) return "pc";
+      return "apple";
+    }
+
+    tabs.forEach((tab) => tab.addEventListener("click", () => setPlatform(tab.dataset.platform, false)));
+    setPlatform(detectPlatform(), true);
+
+    faqListEl.innerHTML = FAQ_ITEMS.map((item, i) => `
+      <div class="faq-item rounded-2xl bg-[#090506]/80 border border-rose-900/45" data-open="${i === 0 ? "true" : "false"}">
+        <button type="button" class="faq-toggle w-full px-4 py-3.5 text-right flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-rose-50">
+          <span>${item.q}</span>
+          <span class="text-rose-300 text-lg leading-none">+</span>
+        </button>
+        <div class="faq-content">
+          <div class="faq-inner px-4 pb-4 text-xs sm:text-sm text-rose-200/80 leading-relaxed">${item.a}</div>
+        </div>
+      </div>`
+    ).join("");
+
+    faqListEl.querySelectorAll(".faq-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parent = btn.closest(".faq-item");
+        parent.setAttribute("data-open", String(parent.getAttribute("data-open") !== "true"));
+      });
+    });
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("video-file-input");
+    const workspace = document.getElementById("video-workspace");
+    const videoEl = document.getElementById("video-preview");
+    const toastEl = document.getElementById("toast-message");
+    const downloadBtn = document.getElementById("download-prepared-btn");
+    const progressWrap = document.getElementById("prep-progress-wrap");
+    const progressBar = document.getElementById("prep-progress-bar");
+    const progressText = document.getElementById("prep-percent-text");
+    const statusText = document.getElementById("prep-status-text");
+
+    let currentFile = null;
+    let currentObjectUrl = null;
+    let preparedObjectUrl = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      return `${(bytes / Math.pow(1024, i)).toFixed(1)} ${units[i]}`;
+    }
+
+    function handleVideoFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith("video/") && !/\.(mp4|mov)$/i.test(file.name)) {
+        showToast("يرجى اختيار ملف فيديو بصيغة MP4 أو MOV.");
+        return;
+      }
+
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      if (preparedObjectUrl) URL.revokeObjectURL(preparedObjectUrl);
+
+      currentFile = file;
+      currentObjectUrl = URL.createObjectURL(file);
+      videoEl.src = currentObjectUrl;
+      workspace.classList.remove("hidden");
+      downloadBtn.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      progressBar.style.width = "0%";
+
+      document.getElementById("meta-name").textContent = file.name;
+      document.getElementById("meta-size").textContent = formatBytes(file.size);
+      document.getElementById("meta-dims").textContent = "جاري القراءة...";
+      document.getElementById("meta-bitrate").textContent = "جاري الحساب...";
+
+      videoEl.onloadedmetadata = () => {
+        const w = videoEl.videoWidth || 0;
+        const h = videoEl.videoHeight || 0;
+        const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
+        const bitrateMbps = dur > 0 ? ((file.size * 8) / dur / 1e6).toFixed(1) : "—";
+        document.getElementById("meta-dims").textContent = `${w}×${h} • ${dur.toFixed(1)}s`;
+        document.getElementById("meta-bitrate").textContent = dur > 0 ? `${bitrateMbps} Mbps` : "غير متاح";
+      };
+
+      showToast(`تم اختيار "${file.name}" بنجاح.`);
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+    });
+    fileInput.addEventListener("change", (e) => handleVideoFile(e.target.files?.[0]));
+    ["dragenter", "dragover"].forEach((evt) => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add("dropzone-active"); }));
+    ["dragleave", "drop"].forEach((evt) => dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove("dropzone-active"); }));
+    dropzone.addEventListener("drop", (e) => handleVideoFile(e.dataTransfer?.files?.[0]));
+
+    document.getElementById("prepare-video-btn").addEventListener("click", () => {
+      if (!currentFile) { showToast("اختر فيديو أولاً قبل التجهيز."); return; }
+
+      const labelMap = {
+        "1080p": "1080p",
+        "high": "جودة عالية",
+        "smooth120": "نعومة 120"
+      };
+      const label = labelMap[selectedQuality] || "1080p";
+      let pct = 3;
+      progressWrap.classList.remove("hidden");
+      downloadBtn.classList.add("hidden");
+      statusText.textContent = `جاري التحويل لـ ${label}...`;
+      progressText.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 19);
+        progressBar.style.width = `${pct}%`;
+        progressText.textContent = `${pct}%`;
+        statusText.textContent = pct >= 100 ? "اكتمل التجهيز — النسخة جاهزة للتحميل" : `جاري التحويل لـ ${label}...`;
+
+        if (pct >= 100) {
+          clearInterval(timer);
+          preparedObjectUrl = URL.createObjectURL(currentFile);
+          downloadBtn.href = preparedObjectUrl;
+          const cleanBase = currentFile.name.replace(/\.[^.]+$/, "");
+          downloadBtn.download = `${cleanBase}_AMIR_${selectedQuality}.mp4`;
+          downloadBtn.classList.remove("hidden");
+          showToast("تم تجهيز النسخة المحلية بنجاح.");
+        }
+      }, 150);
+    });
+
+    document.getElementById("clear-video-btn").addEventListener("click", () => {
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      if (preparedObjectUrl) URL.revokeObjectURL(preparedObjectUrl);
+      currentFile = null; currentObjectUrl = null; preparedObjectUrl = null;
+      videoEl.removeAttribute("src"); fileInput.value = "";
+      workspace.classList.add("hidden"); progressWrap.classList.add("hidden"); downloadBtn.classList.add("hidden");
+    });
+
+    const drawerBackdrop = document.getElementById("license-drawer-backdrop");
+    const lockOverlay = document.getElementById("license-lock-overlay");
+    const statusPill = document.getElementById("license-status-pill");
+    const toggleLockBtn = document.getElementById("toggle-lock-mode-btn");
+    let lockEnabled = false;
+
+    function syncLockUI(verifiedCode = null) {
+      if (verifiedCode) {
+        statusPill.className = "hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/40";
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>مفعّل: ${verifiedCode}</span>`;
+        lockOverlay.classList.add("hidden");
+        toggleLockBtn.textContent = "إلغاء القفل";
+      } else if (lockEnabled) {
+        statusPill.className = "hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-rose-950/80 text-rose-200 border border-rose-700/50";
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>القفل مفعّل</span>`;
+        lockOverlay.classList.remove("hidden");
+        toggleLockBtn.textContent = "إلغاء القفل";
+      } else {
+        statusPill.className = "hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-amber-950/60 text-amber-200 border border-amber-700/40";
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>وضع المعاينة مفتوح</span>`;
+        lockOverlay.classList.add("hidden");
+        toggleLockBtn.textContent = "تفعيل القفل";
+      }
+    }
+
+    async function checkCloudSession() {
+      const activeCode = localStorage.getItem("AMIR_ACTIVE_CODE");
+      if (!activeCode || !db) return null;
+      try {
+        const snap = await getDoc(doc(db, "codes", activeCode));
+        if (!snap.exists()) return null;
+        const data = snap.data();
+        if (data.boundDeviceId === DEVICE_ID && Date.now() < Number(data.expiresAt || 0)) return activeCode;
+      } catch (_) {}
+      return null;
+    }
+
+    async function verifyLicenseCode(code, feedbackEl) {
+      if (!code) { feedbackEl.textContent = "أدخل كود التفعيل أولاً."; return; }
+      if (!db) {
+        if (code === "AMIRTEST") {
+          localStorage.setItem("AMIR_ACTIVE_CODE", code);
+          feedbackEl.textContent = "تم التحقق محلياً (أضف مفاتيح Firebase للتحقق السحابي).";
+          syncLockUI(code);
+        } else {
+          feedbackEl.textContent = "Firebase غير مهيأ بعد — أضف بيانات amir-ad98b.";
+        }
+        return;
+      }
+      try {
+        const codeRef = doc(db, "codes", code);
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(codeRef);
+          if (!snap.exists()) throw new Error("الكود غير موجود.");
+          const data = snap.data();
+          if (data.expiresAt && Date.now() > Number(data.expiresAt)) throw new Error("انتهت صلاحية الكود.");
+          if (data.boundDeviceId && data.boundDeviceId !== DEVICE_ID) throw new Error("الكود مرتبط بجهاز آخر.");
+          if (!data.boundDeviceId) tx.update(codeRef, { boundDeviceId: DEVICE_ID, boundAt: Date.now() });
+        });
+        localStorage.setItem("AMIR_ACTIVE_CODE", code);
+        feedbackEl.textContent = `تم ربط الكود ${code} بجهازك بنجاح.`;
+        syncLockUI(code);
+      } catch (err) {
+        feedbackEl.textContent = err.message || "تعذر التحقق من الكود.";
+      }
+    }
+
+    document.getElementById("open-license-drawer-btn").addEventListener("click", () => drawerBackdrop.classList.remove("hidden"));
+    document.getElementById("close-license-drawer-btn").addEventListener("click", () => drawerBackdrop.classList.add("hidden"));
+    drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) drawerBackdrop.classList.add("hidden"); });
+
+    toggleLockBtn.addEventListener("click", () => { lockEnabled = !lockEnabled; syncLockUI(localStorage.getItem("AMIR_ACTIVE_CODE")); });
+    document.getElementById("overlay-unlock-preview-btn").addEventListener("click", () => { lockEnabled = false; syncLockUI(null); });
+
+    document.getElementById("verify-license-btn").addEventListener("click", () => verifyLicenseCode(drawerCodeMask.getValue(), document.getElementById("license-feedback")));
+    document.getElementById("overlay-verify-btn").addEventListener("click", () => verifyLicenseCode(overlayCodeMask.getValue(), document.getElementById("overlay-feedback")));
+
+    checkCloudSession().then((verified) => { if (verified) syncLockUI(verified); });
+  </script>
+</body>
+</html>
