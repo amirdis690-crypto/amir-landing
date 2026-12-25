@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الأكواد — 『AMIR QUALITY』</title>
+  <style>
+    :root {
+      --bg: #0b0608;
+      --card: #16090e;
+      --card-2: #210c14;
+      --border: rgba(244, 63, 94, 0.25);
+      --accent: #9f1239;
+      --accent-bright: #e11d48;
+      --text: #fff1f2;
+      --muted: #fda4af;
+      --ok: #10b981;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2a0714 0%, var(--bg) 60%);
+      color: var(--text);
+      padding: 20px 14px 48px;
+    }
+
+    .wrap { max-width: 780px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 48px; height: 48px; border-radius: 14px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--card-2);
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    h2 { margin: 0 0 12px; font-size: 16px; }
+
+    .row { display: grid; grid-template-columns: 1fr 180px auto; gap: 10px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent-bright); }
+
+    button {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    button.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    button.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .code-title { font-weight: 800; font-size: 15px; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .actions button { padding: 8px 12px; font-size: 12px; }
+
+    .msg { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 18px; }
+    .hidden { display: none !important; }
+
+    .lock-box { max-width: 440px; margin: 48px auto; text-align: center; }
+    .lock-box .row { grid-template-columns: 1fr; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- شاشة قفل الدخول -->
+    <section id="lockScreen" class="card lock-box">
+      <img src="./logo.png" alt="AMIR QUALITY" style="width:68px;height:68px;border-radius:18px;object-fit:cover;border:1px solid var(--border);" onerror="this.style.display='none'" />
+      <h1 style="margin:12px 0 4px;font-size:20px;">✦ AMIR QUALITY ✦</h1>
+      <p style="margin:0;color:var(--muted);font-size:13px;">لوحة إنشاء وإدارة الأكواد (Firestore)</p>
+      <div class="row">
+        <input id="passMaskedInput" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="أدخل رمز الدخول..." />
+        <button id="unlockBtn" type="button">دخول</button>
+      </div>
+      <div id="lockMsg" class="msg"></div>
+    </section>
+
+    <!-- لوحة الإدارة -->
+    <main id="adminApp" class="hidden">
+      <header class="header">
+        <div class="brand">
+          <img src="./logo.png" alt="AMIR QUALITY" onerror="this.style.display='none'" />
+          <div>
+            <h1>✦ AMIR QUALITY ✦</h1>
+            <p>amir4K_VIDEO.com • إدارة الأكواد و HWID</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="refreshBtn" class="pill" type="button">تحديث القائمة</button>
+          <button id="lockBtn" class="pill" type="button">قفل</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>إنشاء كود جديد</h2>
+        <div class="row">
+          <input id="newCodeMasked" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="اكتب الكود (سيظهر مشفراً مثل ####9#$U##)" />
+          <select id="durationSelect">
+            <option value="1">صلاحية يوم واحد</option>
+            <option value="7">7 أيام</option>
+            <option value="30" selected>30 يوماً</option>
+            <option value="365">سنة كاملة</option>
+            <option value="3650">دائم (10 سنوات)</option>
+          </select>
+          <button id="createBtn" type="button">إنشاء الكود</button>
+        </div>
+        <div id="createMsg" class="msg"></div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <h2 style="margin:0;">الأكواد المسجلة</h2>
+          <button id="toggleRevealBtn" class="secondary" style="padding:7px 12px;font-size:12px;" type="button">إظهار / إخفاء الأكواد</button>
+        </div>
+        <div id="codesList" class="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, updateDoc, getDocs, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // استبدل القيم التالية بمفاتيح مشروعك الكاملة من Firebase Console
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_API_KEY",
+      authDomain: "amir-ad98b.firebaseapp.com",
+      projectId: "amir-ad98b",
+      storageBucket: "amir-ad98b.appspot.com",
+      messagingSenderId: "PUT_SENDER_ID",
+      appId: "PUT_APP_ID"
+    };
+
+    const ADMIN_ACCESS_CODE = "AMIR1230";
+    const SESSION_KEY = "amir_admin_unlocked_v1";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // قناع بصري يحول الكتابة إلى رموز شبيهة بـ ####9#$U## مع حفظ القيمة الحقيقية
+    function attachMaskedInput(inputEl, onChange) {
+      let realValue = "";
+      const maskPool = ["#", "#", "#", "#", "$", "*", "%", "@"];
+
+      function renderMask(val) {
+        return val.split("").map((ch, idx) => {
+          if (idx === 4) return "9";
+          if (idx === 6) return "$";
+          if (idx === 7) return ch.toUpperCase();
+          return maskPool[idx % maskPool.length];
+        }).join("");
+      }
+
+      inputEl.addEventListener("input", (e) => {
+        const current = e.target.value || "";
+        const expectedMasked = renderMask(realValue);
+
+        if (current.length < realValue.length) {
+          realValue = realValue.slice(0, current.length);
+        } else if (current.length > realValue.length) {
+          const added = current.slice(realValue.length);
+          realValue = (realValue + added).replace(/\s+/g, "").toUpperCase();
+        } else if (current !== expectedMasked && realValue.length > 0) {
+          // في حال لصق نص جديد بالكامل
+          realValue = current.replace(/[^A-Za-z0-9_-]/g, "").toUpperCase();
+        }
+
+        inputEl.value = renderMask(realValue);
+        if (onChange) onChange(realValue);
+      });
+
+      return {
+        getValue: () => realValue,
+        setValue: (v) => {
+          realValue = (v || "").toUpperCase();
+          inputEl.value = renderMask(realValue);
+        },
+        clear: () => {
+          realValue = "";
+          inputEl.value = "";
+        }
+      };
+    }
+
+    const lockScreen = document.getElementById("lockScreen");
+    const adminApp = document.getElementById("adminApp");
+    const lockMsg = document.getElementById("lockMsg");
+    const createMsg = document.getElementById("createMsg");
+    const codesList = document.getElementById("codesList");
+
+    const passMask = attachMaskedInput(document.getElementById("passMaskedInput"));
+    const newCodeMask = attachMaskedInput(document.getElementById("newCodeMasked"));
+
+    let revealCodes = false;
+
+    function maskCodeDisplay(code) {
+      if (revealCodes) return code;
+      if (!code) return "";
+      const pool = ["#", "$", "*"];
+      return code.split("").map((ch, i) => (i === 0 || i === code.length - 1 ? ch : pool[i % pool.length])).join("");
+    }
+
+    function setUnlocked(state) {
+      if (state) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        lockScreen.classList.add("hidden");
+        adminApp.classList.remove("hidden");
+        loadCodes();
+      } else {
+        sessionStorage.removeItem(SESSION_KEY);
+        adminApp.classList.add("hidden");
+        lockScreen.classList.remove("hidden");
+        passMask.clear();
+      }
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const entered = passMask.getValue().trim();
+      if (entered === ADMIN_ACCESS_CODE) {
+        lockMsg.textContent = "";
+        setUnlocked(true);
+      } else {
+        lockMsg.textContent = "رمز الدخول غير صحيح.";
+      }
+    });
+
+    document.getElementById("lockBtn").addEventListener("click", () => setUnlocked(false));
+
+    document.getElementById("toggleRevealBtn").addEventListener("click", () => {
+      revealCodes = !revealCodes;
+      loadCodes();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadCodes);
+
+    document.getElementById("createBtn").addEventListener("click", async () => {
+      const code = newCodeMask.getValue().trim();
+      const days = Number(document.getElementById("durationSelect").value || 30);
+
+      if (!code) {
+        createMsg.textContent = "اكتب اسم الكود أولاً.";
+        return;
+      }
+
+      try {
+        createMsg.textContent = "جاري إنشاء الكود في Firestore...";
+        const nowMs = Date.now();
+        const expiresAt = nowMs + days * 24 * 60 * 60 * 1000;
+
+        await setDoc(doc(db, "codes", code), {
+          code,
+          boundDeviceId: "",
+          boundAt: 0,
+          createdAt: nowMs,
+          expiresAt
+        });
+
+        newCodeMask.clear();
+        createMsg.textContent = `تم إنشاء الكود (${maskCodeDisplay(code)}) بنجاح.`;
+        await loadCodes();
+      } catch (err) {
+        createMsg.textContent = "تعذر الإنشاء: " + (err.message || err);
+      }
+    });
+
+    async function loadCodes() {
+      codesList.innerHTML = `<div class="meta">جاري تحميل الأكواد...</div>`;
+      try {
+        const q = query(collection(db, "codes"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q).catch(() => getDocs(collection(db, "codes")));
+
+        if (snap.empty) {
+          codesList.innerHTML = `<div class="meta">لا توجد أكواد مسجلة حالياً.</div>`;
+          return;
+        }
+
+        codesList.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const data = docSnap.data() || {};
+          const codeId = docSnap.id;
+          const expiresAt = Number(data.expiresAt || 0);
+          const isExpired = expiresAt > 0 && Date.now() > expiresAt;
+          const boundId = data.boundDeviceId || "";
+
+          const item = document.createElement("div");
+          item.className = "item";
+
+          const info = document.createElement("div");
+          info.innerHTML = `
+            <div class="code-title">${maskCodeDisplay(codeId)} • <span style="color:${isExpired ? '#fca5a5' : '#6ee7b7'}">${isExpired ? 'منتهي' : 'ساري'}</span></div>
+            <div class="meta">الانتهاء: ${expiresAt ? new Date(expiresAt).toLocaleString("ar-EG") : "غير محدد"}</div>
+            <div class="meta">${boundId ? `مرتبط: ${boundId.slice(0, 12)}...` : "غير مرتبط"}</div>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "actions";
+
+          const unbindBtn = document.createElement("button");
+          unbindBtn.className = "ok";
+          unbindBtn.textContent = "فك الربط";
+          unbindBtn.onclick = async () => {
+            await updateDoc(doc(db, "codes", codeId), { boundDeviceId: "", boundAt: 0 });
+            loadCodes();
+          };
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "danger";
+          delBtn.textContent = "حذف";
+          delBtn.onclick = async () => {
+            await deleteDoc(doc(db, "codes", codeId));
+            loadCodes();
+          };
+
+          actions.append(unbindBtn, delBtn);
+          item.append(info, actions);
+          codesList.append(item);
+        });
+      } catch (err) {
+        codesList.innerHTML = `<div class="meta">خطأ في القراءة: ${err.message || err}</div>`;
+      }
+    }
+
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      setUnlocked(true);
+    }
+  </script>
+</body>
+</html>
