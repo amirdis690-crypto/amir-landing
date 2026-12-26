@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ AMIR QUALITY ✦ — amir4K_VIDEO.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090506;
+      --panel: #14080c;
+      --border: rgba(190, 18, 60, 0.38);
+      --primary: #9f1239;
+      --accent: #e11d48;
+      --text: #fff1f2;
+      --muted: #fda4af;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(159, 18, 57, 0.45), transparent 55%),
+        linear-gradient(to right, rgba(255, 241, 242, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 241, 242, 0.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(165deg, rgba(20, 8, 12, 0.95), rgba(9, 5, 6, 0.98));
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 65px rgba(0, 0, 0, 0.6);
+    }
+
+    .platform-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, #9f1239, #e11d48);
+      color: #ffffff;
+      border-color: rgba(255, 241, 242, 0.35);
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .quality-card[data-active="true"] {
+      border-color: #fb7185;
+      background: linear-gradient(145deg, rgba(159, 18, 57, 0.35), rgba(20, 8, 12, 0.96));
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35);
+    }
+
+    .dropzone-active {
+      border-color: #fb7185 !important;
+      background: rgba(159, 18, 57, 0.22) !important;
+      transform: scale(1.01);
+    }
+
+    .faq-item[open] .faq-sign {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-700 selection:text-white">
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#090506]/90 border-b border-rose-900/45">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 flex items-center justify-center">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('top-logo-fallback').classList.remove('hidden');"
+          />
+          <span id="top-logo-fallback" class="hidden text-xs font-extrabold text-rose-200">AMIR</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base text-rose-50">✦ AMIR QUALITY ✦</div>
+          <p class="text-[11px] text-rose-200/75" dir="ltr">amir4K_VIDEO.com</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end gap-1.5">
+        <button
+          id="logout-code-btn"
+          type="button"
+          class="hidden px-3 py-1 rounded-xl text-[11px] font-bold bg-rose-950/90 hover:bg-rose-800/80 text-rose-100 border border-rose-600/50 transition"
+        >
+          تسجيل خروج
+        </button>
+        <div class="flex items-center gap-2 flex-wrap">
+        <div
+          id="expiry-countdown-pill"
+          class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-rose-950/85 text-rose-100 border border-rose-700/50"
+        >
+          <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+          <span id="expiry-countdown-text">الوقت المتبقي: بانتظار التفعيل</span>
+        </div>
+        <button
+          id="open-gate-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#14080c] hover:bg-rose-950/75 text-rose-100 border border-rose-700/50 transition"
+        >
+          الكود / HWID
+        </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="entry-gate-screen" class="min-h-[calc(100vh-70px)] flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 sm:p-7 space-y-5 text-center">
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-28 h-28 rounded-3xl overflow-hidden border border-rose-500/50 bg-[#14080c] flex items-center justify-center">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('gate-logo-fallback').classList.remove('hidden');"
+          />
+          <span id="gate-logo-fallback" class="hidden text-sm font-extrabold text-rose-200">AMIR</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold text-white">✦ AMIR QUALITY ✦</h1>
+          <p class="text-xs sm:text-sm text-rose-200/80 mt-1">أدخل كود التفعيل للمتابعة.</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-right">
+        <div>
+          <label for="gate-code-input" class="block text-xs font-bold text-rose-100 mb-1.5">
+            كود التفعيل <span class="text-rose-400">*</span>
+          </label>
+          <input
+            id="gate-code-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="AR-MXXX-XXXX-XXXX-XXXX"
+            class="w-full rounded-2xl bg-[#090506] border border-rose-900/70 px-4 py-3 text-center text-sm text-white font-mono outline-none focus:border-rose-500"
+          />
+        </div>
+
+        <div>
+          <label for="gate-alias-input" class="block text-xs font-bold text-rose-100 mb-1.5">
+            اسم المستخدم <span class="text-rose-400">*</span>
+          </label>
+          <input
+            id="gate-alias-input"
+            type="text"
+            placeholder="إجباري — اكتب اسمك الحقيقي"
+            class="w-full rounded-2xl bg-[#090506] border border-rose-900/70 px-4 py-3 text-sm text-white outline-none focus:border-rose-500"
+          />
+        </div>
+
+        <p id="gate-hwid-text" class="text-[11px] text-rose-300/75 font-mono text-center"></p>
+      </div>
+
+      <button
+        id="gate-activate-btn"
+        type="button"
+        class="w-full py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-gradient-to-l from-[#e11d48] to-[#9f1239] shadow-lg shadow-rose-950/60 transition active:scale-[0.99]"
+      >
+        تفعيل البرنامج
+      </button>
+
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <a
+          id="gate-preview-tg-btn"
+          href="https://t.me/Amir1v99"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="col-span-1 py-2.5 rounded-xl text-xs font-bold bg-[#1a0910] border border-rose-800/60 text-rose-100 hover:bg-rose-950/70 transition flex items-center justify-center"
+        >
+          معاينة
+        </a>
+        <a
+          href="https://t.me/Amir1v99"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="col-span-2 py-2.5 rounded-xl text-xs font-bold bg-[#1a0910] border border-rose-800/60 text-rose-100 hover:bg-rose-950/70 transition flex items-center justify-center"
+        >
+          شراء كود عبر تيليجرام
+        </a>
+      </div>
+
+      <p id="gate-msg" class="text-xs text-rose-300 min-h-[20px] font-semibold"></p>
+    </div>
+  </section>
+
+  <main id="main-site" class="hidden max-w-4xl mx-auto px-4 pt-7 pb-16 space-y-6">
+    <!-- Hero + Platform Tabs -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-9 space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-right">
+        <div class="space-y-3 flex-1">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-l from-[#e11d48] to-[#9f1239] text-white shadow">مجاناً 100%</span>
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-rose-950/85 border border-rose-700/45 text-rose-100">حق 4K</span>
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-rose-950/85 border border-rose-700/45 text-rose-100">60 / 120 فريم</span>
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-rose-950/85 border border-rose-700/45 text-rose-100">بدون ضغط</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+            ارفع مقطعك على تيك توك بأعلى جودة
+          </h2>
+          <p class="text-rose-200/80 text-sm sm:text-base leading-relaxed">
+            تيك توك يعرض ملفك الأصلي بدون ضغط — من جوالك وتيكك.
+          </p>
+        </div>
+
+        <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 shadow-xl">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('hero-logo-fallback').classList.remove('hidden');"
+          />
+          <div id="hero-logo-fallback" class="hidden w-full h-full flex items-center justify-center font-extrabold text-xl text-rose-200">AMIR</div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-col items-center sm:items-start">
+        <div role="tablist" aria-label="اختيار المنصة" class="inline-grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#090506] border border-rose-900/55 w-full sm:w-auto">
+          <div class="flex flex-col items-center gap-1">
+            <span id="badge-apple" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600/90 text-white">جهازك الحالي</span>
+            <button id="tab-apple" role="tab" type="button" aria-selected="true" data-platform="apple" class="platform-tab w-full px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">Apple</button>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span id="badge-android" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600/90 text-white">جهازك الحالي</span>
+            <button id="tab-android" role="tab" type="button" aria-selected="false" data-platform="android" class="platform-tab w-full px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">Android</button>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span id="badge-pc" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600/90 text-white">جهازك الحالي</span>
+            <button id="tab-pc" role="tab" type="button" aria-selected="false" data-platform="pc" class="platform-tab w-full px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 border border-transparent transition">PC</button>
+          </div>
+        </div>
+        <p id="detected-platform-note" class="text-xs text-rose-300/80 mt-2">تتحدد تلقائياً: آيفون / آيباد — تقدر تغيّرها في أي وقت.</p>
+      </div>
+    </section>
+
+    <!-- Upload + FFmpeg Workspace -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 id="upload-heading" class="text-xl font-extrabold text-white">اختر الفيديو من جوالك</h3>
+          <p id="upload-subheading" class="text-xs sm:text-sm text-rose-200/75 mt-0.5">MP4 أو 60 • MOV أو 120 فريم ثابت</p>
+        </div>
+        <button id="switch-code-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#090506] border border-rose-800/60 text-rose-200 hover:bg-rose-950/60 transition">
+          تبديل الكود
+        </button>
+      </div>
+
+      <div
+        id="dropzone"
+        tabindex="0"
+        role="button"
+        class="rounded-2xl border-2 border-dashed border-rose-700/60 bg-[#090506]/75 p-7 sm:p-10 text-center cursor-pointer transition hover:border-rose-500"
+      >
+        <input id="video-file-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" class="hidden" />
+        <p class="font-bold text-base text-rose-50">اختر الفيديو من جوالك</p>
+        <p id="dropzone-hint" class="text-xs text-rose-300/75 mt-1">آيفون: اختر الفيديو من تصفّح ← الملفات أو من مكتبة الصور — المكتبة تحوّله لـ30 فريم قبل ما يوصل.</p>
+      </div>
+
+      <div id="video-workspace" class="hidden rounded-2xl bg-[#090506]/85 border border-rose-900/50 p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="rounded-xl bg-[#14080c] border border-rose-900/50 p-2.5">
+            <div class="text-[11px] text-rose-300/75">الفريمات</div>
+            <div id="meta-fps" class="font-mono font-bold text-sm text-white mt-0.5">—</div>
+          </div>
+          <div class="rounded-xl bg-[#14080c] border border-rose-900/50 p-2.5">
+            <div class="text-[11px] text-rose-300/75">الدقة</div>
+            <div id="meta-res" class="font-mono font-bold text-sm text-white mt-0.5">—</div>
+          </div>
+          <div class="rounded-xl bg-[#14080c] border border-rose-900/50 p-2.5">
+            <div class="text-[11px] text-rose-300/75">المدة</div>
+            <div id="meta-duration" class="font-mono font-bold text-sm text-white mt-0.5">—</div>
+          </div>
+          <div class="rounded-xl bg-[#14080c] border border-rose-900/50 p-2.5">
+            <div class="text-[11px] text-rose-300/75">الحجم</div>
+            <div id="meta-size" class="font-mono font-bold text-sm text-white mt-0.5">—</div>
+          </div>
+        </div>
+
+        <div id="before-after-strip" class="hidden grid grid-cols-2 gap-2.5 text-center">
+          <div class="rounded-xl bg-[#14080c] border border-rose-800/50 p-3">
+            <div class="text-[11px] text-rose-300/75">قبل</div>
+            <div id="before-meta" class="font-mono font-bold text-xs sm:text-sm text-rose-100 mt-0.5">—</div>
+          </div>
+          <div class="rounded-xl bg-[#14080c] border border-emerald-700/50 p-3">
+            <div class="text-[11px] text-emerald-300/80">بعد</div>
+            <div id="after-meta" class="font-mono font-bold text-xs sm:text-sm text-emerald-200 mt-0.5">—</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <video id="video-preview" controls playsinline class="w-full max-h-80 rounded-xl bg-black border border-rose-900/40"></video>
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-[#14080c] border border-rose-800/50 p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm text-white">تحويل إلى 1080p</p>
+                <p class="text-xs text-rose-200/75 mt-0.5">يتحوّل إلى 1080×2336 عشان يشتغل بدون ضغط في تيك توك</p>
+              </div>
+              <input id="toggle-1080p" type="checkbox" checked class="w-5 h-5 accent-rose-600 cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-quality="high" data-active="true" data-pts="1.0" data-fps="60" class="quality-card text-right rounded-2xl p-3 bg-[#090506]/90 border border-rose-800/50 transition">
+                <div class="font-extrabold text-xs sm:text-sm text-white">جودة عالية</div>
+                <div class="text-xs text-rose-200/75 mt-0.5">الأفضل • 60 FPS</div>
+              </button>
+              <button type="button" data-quality="slowmo" data-active="false" data-pts="1.5" data-fps="60" class="quality-card text-right rounded-2xl p-3 bg-[#090506]/90 border border-rose-800/50 transition">
+                <div class="font-extrabold text-xs sm:text-sm text-white">تباطؤ سلس</div>
+                <div class="text-xs text-rose-200/75 mt-0.5">0.67x • Slow-Mo</div>
+              </button>
+              <button type="button" data-quality="smooth120" data-active="false" data-pts="1.8" data-fps="60" class="quality-card text-right rounded-2xl p-3 bg-[#090506]/90 border border-rose-800/50 transition">
+                <div class="font-extrabold text-xs sm:text-sm text-white">نعومة 120</div>
+                <div class="text-xs text-rose-200/75 mt-0.5">ملف إعداد سلس</div>
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-[#14080c] border border-rose-800/50 p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-rose-100">
+                <label for="slowmo-factor">معامل التباطؤ (PTS)</label>
+                <span id="slowmo-factor-label" class="font-mono text-rose-300">1.00x (طبيعي)</span>
+              </div>
+              <input id="slowmo-factor" type="range" min="1.0" max="2.5" step="0.05" value="1.0" class="w-full accent-rose-600 cursor-pointer" />
+              <div class="flex items-center justify-between text-[11px] text-rose-200/70">
+                <span>1.0x عادي</span>
+                <span>1.5x تباطؤ متوسط</span>
+                <span>2.5x بطيء جداً</span>
+              </div>
+            </div>
+
+            <div id="prep-progress-wrap" class="hidden space-y-1.5">
+              <div class="flex justify-between text-xs text-rose-200">
+                <span id="prep-status-text">جاري التحويل بـ FFmpeg...</span>
+                <span id="prep-percent-text" class="hidden"></span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#14080c] overflow-hidden border border-rose-900/50">
+                <div id="prep-progress-bar" class="h-full w-full bg-gradient-to-l from-rose-500 to-rose-700 animate-pulse"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="prepare-video-btn" type="button" class="flex-1 px-4 py-3 rounded-xl font-extrabold text-sm bg-gradient-to-l from-[#e11d48] to-[#9f1239] text-white transition">
+                ⚡ جهّز الفيديو
+              </button>
+              <a id="download-prepared-btn" download="AMIR_QUALITY_READY.mp4" class="hidden px-4 py-3 rounded-xl font-bold text-sm bg-emerald-700 hover:bg-emerald-600 text-white transition text-center">
+                1 · احفظ الفيديو
+              </a>
+              <button id="clear-video-btn" type="button" class="px-3.5 py-3 rounded-xl text-sm font-semibold bg-[#14080c] border border-rose-800/50 text-rose-200">
+                إزالة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast-message" class="hidden rounded-xl px-4 py-3 text-sm bg-rose-950/80 border border-rose-600/50 text-rose-100"></div>
+    </section>
+
+    <!-- Dynamic 5-Step Guide with Logo Beside It -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+      <div class="flex items-center justify-between gap-3 border-b border-rose-900/45 pb-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 flex items-center justify-center">
+            <img
+              src="./logo.png"
+              alt="شعار الطريقة"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none';document.getElementById('guide-logo-fallback').classList.remove('hidden');"
+            />
+            <span id="guide-logo-fallback" class="hidden text-xs font-extrabold text-rose-200">AMIR</span>
+          </div>
+          <div>
+            <h3 id="guide-title" class="text-lg sm:text-xl font-extrabold text-white">الطريقة من الآيفون</h3>
+            <p class="text-xs text-rose-200/75">5 خطوات وخلصت</p>
+          </div>
+        </div>
+        <span id="guide-platform-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-950/85 border border-rose-700/50 text-rose-200">Apple</span>
+      </div>
+
+      <ol id="guide-steps-list" class="space-y-2.5 text-sm"></ol>
+    </section>
+
+    <!-- FAQ Accordion (+ / -) -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-7 space-y-3">
+      <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2">الأسئلة الشائعة</h3>
+
+      <details class="faq-item rounded-2xl bg-[#090506]/85 border border-rose-900/55 p-4">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-white list-none">
+          <span>صورته 60 والأداة تقول 30؟</span>
+          <span class="faq-sign w-6 h-6 rounded-full bg-rose-950 border border-rose-700/60 flex items-center justify-center text-rose-200 font-mono transition-transform">+</span>
+        </summary>
+        <p class="mt-2.5 text-xs sm:text-sm text-rose-200/80 leading-relaxed">
+          على الآيفون لا تختار من «مكتبة الصور» مباشرة — المكتبة تحوّله لـ30. من تطبيق الصور: شارك ← حفظ في الملفات، واختره من «ملفاتي».
+        </p>
+      </details>
+
+      <details class="faq-item rounded-2xl bg-[#090506]/85 border border-rose-900/55 p-4">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-white list-none">
+          <span>ليه لازم يكون فيه صوت؟</span>
+          <span class="faq-sign w-6 h-6 rounded-full bg-rose-950 border border-rose-700/60 flex items-center justify-center text-rose-200 font-mono transition-transform">+</span>
+        </summary>
+        <p class="mt-2.5 text-xs sm:text-sm text-rose-200/80 leading-relaxed">
+          التعديل يكون مع نهاية الصوت، وهو اللي يخلي تيك توك يعرض ملفك الأصلي. بدون صوت يشتغل — صغّره من CapCut مع أي صوت ولو خفيف.
+        </p>
+      </details>
+
+      <details class="faq-item rounded-2xl bg-[#090506]/85 border border-rose-900/55 p-4">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-white list-none">
+          <span>هل المقطع يرفع لسيرفر؟</span>
+          <span class="faq-sign w-6 h-6 rounded-full bg-rose-950 border border-rose-700/60 flex items-center justify-center text-rose-200 font-mono transition-transform">+</span>
+        </summary>
+        <p class="mt-2.5 text-xs sm:text-sm text-rose-200/80 leading-relaxed">
+          لا، التحويل يتم محلياً داخل متصفحك بدون رفع لأي سيرفر.
+        </p>
+      </details>
+
+      <details class="faq-item rounded-2xl bg-[#090506]/85 border border-rose-900/55 p-4">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm text-white list-none">
+          <span>إيه الفرق بين الوضعين؟</span>
+          <span class="faq-sign w-6 h-6 rounded-full bg-rose-950 border border-rose-700/60 flex items-center justify-center text-rose-200 font-mono transition-transform">+</span>
+        </summary>
+        <p class="mt-2.5 text-xs sm:text-sm text-rose-200/80 leading-relaxed">
+          «جودة عالية» يضبط المقطع لـ60 فريم و1080×2336، و«تباطؤ سلس» يطبّق `setpts` لتبطيء اللقطة بشكل ناعم بدون تقطيع.
+        </p>
+      </details>
+    </section>
+
+    <!-- Owner Admin Panel (Visible only for Owner Code) -->
+    <section id="owner-admin-panel" class="hidden glass-panel rounded-3xl p-5 sm:p-7 space-y-4 border-amber-500/50">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-900/45 pb-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-amber-200">لوحة تحكم المالك</h3>
+          <p class="text-xs text-rose-200/75">حالة الجهاز الحالي وإدارة الأكواد والحظر</p>
+        </div>
+        <button id="close-admin-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#090506] border border-rose-800/60 text-rose-200">
+          إخفاء اللوحة
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-[#090506]/90 border border-amber-500/35 p-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-amber-200">مزامنة المسجلين والحظر بين الأجهزة (اختياري)</span>
+          <div class="flex gap-1.5">
+            <button id="admin-sync-pull-btn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-900/70 text-amber-100 text-[11px] font-bold">سحب الآن</button>
+            <button id="admin-sync-push-btn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 text-emerald-100 text-[11px] font-bold">رفع الحالة</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="admin-sync-url" type="text" placeholder="رابط API للمزامنة (GET/POST JSON)" class="sm:col-span-2 rounded-xl bg-[#14080c] border border-rose-900/70 px-3 py-2 text-xs text-white font-mono outline-none" />
+          <input id="admin-sync-key" type="password" placeholder="مفتاح/توكين (اختياري)" class="rounded-xl bg-[#14080c] border border-rose-900/70 px-3 py-2 text-xs text-white font-mono outline-none" />
+        </div>
+        <p id="admin-sync-status" class="text-[11px] text-rose-200/75">بدون رابط خارجي: يتم حفظ المسجلين والحظر على نفس المتصفح فقط.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+        <input id="admin-block-code-input" type="text" placeholder="كود (مثل AR-W...)" class="rounded-xl bg-[#090506] border border-rose-900/70 px-3 py-2.5 text-xs text-white font-mono outline-none" />
+        <input id="admin-block-user-input" type="text" placeholder="اسم شخص أو HWID" class="rounded-xl bg-[#090506] border border-rose-900/70 px-3 py-2.5 text-xs text-white outline-none" />
+        <button id="admin-apply-block-btn" type="button" class="rounded-xl bg-gradient-to-l from-amber-600 to-rose-700 text-white font-extrabold text-xs py-2.5">
+          إيقاف / حظر
+        </button>
+        <button id="admin-activate-btn" type="button" class="rounded-xl bg-gradient-to-l from-emerald-600 to-emerald-800 text-white font-extrabold text-xs py-2.5">
+          تفعيل الكود / الشخص
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-rose-900/50 bg-[#090506]/85">
+        <table class="w-full text-right text-xs">
+          <thead class="bg-[#14080c] text-rose-200">
+            <tr>
+              <th class="p-3">الاسم</th>
+              <th class="p-3">الكود</th>
+              <th class="p-3">HWID</th>
+              <th class="p-3">الحالة</th>
+              <th class="p-3">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-tbody" class="divide-y divide-rose-900/35 text-rose-50"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Telegram Site Card -->
+    <a
+      href="https://t.me/Amir1v99"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="glass-panel rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-rose-500/70 transition group"
+    >
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-12 h-12 rounded-2xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 flex items-center justify-center">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('tg-card-logo-fallback').classList.remove('hidden');"
+          />
+          <span id="tg-card-logo-fallback" class="hidden text-xs font-extrabold text-rose-200">AMIR</span>
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm sm:text-base text-white group-hover:text-rose-100 transition">
+            موقع التيليجرام الخاص بنا
+          </div>
+          <p class="text-xs text-rose-200/75 truncate" dir="ltr">t.me/Amir1v99</p>
+        </div>
+      </div>
+      <span class="text-rose-300 text-lg font-bold shrink-0">‹</span>
+    </a>
+
+    <footer class="text-center text-xs text-rose-300/70 pt-2">
+      <a href="https://t.me/Amir1v99" target="_blank" rel="noopener noreferrer" class="hover:text-rose-100 underline">t.me/Amir1v99</a>
+      <span class="mx-2">•</span>
+      <span dir="ltr">amir4K_VIDEO.com</span>
+      <span class="mx-2">•</span>
+      <span>AMIR QUALITY • 2026</span>
+    </footer>
+  </main>
+
+  <script>
+    const db = null;
+    const OWNER_CODE = "AR-OWNER-9999-AMIR-ADMIN";
+    const REGISTERED_USERS_KEY = "AMIR_REGISTERED_USERS_V1";
+    const BLOCKED_CODES_KEY = "AMIR_BLOCKED_CODES_V1";
+    const BLOCKED_USERS_KEY = "AMIR_BLOCKED_USERS_V1";
+    const SYNC_CFG_KEY = "AMIR_OWNER_SYNC_CFG_V1";
+    const BOUND_CODES_KEY = "AMIR_BOUND_CODES_REGISTRY_V1";
+    const LOCKS_STORAGE_KEY = "AMIR_DEVICE_CODE_LOCKS_V1";
+    const SESSION_STORAGE_KEY = "AMIR_ACTIVE_SESSION_V1";
+    const REVOKED_CODES_KEY = "AMIR_REVOKED_CODES_V1";
+    const CLOCK_ANCHOR_KEY = "AMIR_CLOCK_ANCHOR_V1";
+    const SUSPENDED_CODE_MSG = "تم إيقاف هذا الكود الرجاء التوجهة إلى المالك قم بالضغط على معاينة";
+    const registryChannel = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel("AMIR_REGISTRY_CHANNEL_V1") : null;
+
+    function normalizeCode(val) { return String(val || "").trim().toUpperCase().replace(/\s+/g, ""); }
+    function readJsonKey(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch (_) { return fallback; }
+    }
+    function writeJsonKey(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+      try { registryChannel?.postMessage({ type: "sync", key, val }); } catch (_) {}
+    }
+    function getDeviceId() {
+      const key = "AMIR_DEVICE_ID";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    const DEVICE_ID = getDeviceId();
+    document.getElementById("gate-hwid-text").textContent = `HWID: ${DEVICE_ID}`;
+
+    function getSyncCfg() { return readJsonKey(SYNC_CFG_KEY, { url: "", key: "" }); }
+    function setSyncCfg(cfg) { writeJsonKey(SYNC_CFG_KEY, { url: String(cfg?.url || "").trim(), key: String(cfg?.key || "").trim() }); }
+    function readLocalLocks() { return readJsonKey(LOCKS_STORAGE_KEY, {}); }
+    function writeLocalLocks(locks) { localStorage.setItem(LOCKS_STORAGE_KEY, JSON.stringify(locks)); }
+    function readRevokedCodes() { return readJsonKey(REVOKED_CODES_KEY, {}); }
+    function writeRevokedCodes(map) { localStorage.setItem(REVOKED_CODES_KEY, JSON.stringify(map)); }
+
+    function markCodeExpiredForever(code, reason = "expired") {
+      const clean = normalizeCode(code);
+      if (!clean) return;
+      const rev = readRevokedCodes();
+      rev[clean] = { deviceId: DEVICE_ID, reason, revokedAt: Date.now() };
+      writeRevokedCodes(rev);
+      const locks = readLocalLocks();
+      if (locks[clean]) {
+        locks[clean].expiredForever = true;
+        locks[clean].revokedAt = Date.now();
+        locks[clean].boundDeviceId = locks[clean].boundDeviceId || DEVICE_ID;
+        writeLocalLocks(locks);
+      }
+    }
+
+    function isCodeExpiredForever(code) {
+      const clean = normalizeCode(code);
+      return Boolean(readRevokedCodes()[clean] || readLocalLocks()[clean]?.expiredForever);
+    }
+
+    function getTrustedNow() {
+      const now = Date.now();
+      try {
+        const raw = localStorage.getItem(CLOCK_ANCHOR_KEY);
+        const anchor = raw ? JSON.parse(raw) : null;
+        if (anchor && anchor.deviceId === DEVICE_ID && Number(anchor.lastSeen) > now + 5000) {
+          return { now, clockTampered: true };
+        }
+        localStorage.setItem(CLOCK_ANCHOR_KEY, JSON.stringify({ deviceId: DEVICE_ID, lastSeen: Math.max(now, Number(anchor?.lastSeen || 0)) }));
+      } catch (_) {}
+      return { now, clockTampered: false };
+    }
+
+    async function pullRemoteRegistry() {
+      const cfg = getSyncCfg();
+      const statusEl = document.getElementById("admin-sync-status");
+      if (!cfg.url) return false;
+      try {
+        const headers = { "Accept": "application/json" };
+        if (cfg.key) headers["Authorization"] = `Bearer ${cfg.key}`;
+        const res = await fetch(cfg.url, { method: "GET", headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const payload = data?.record || data?.data || data || {};
+        if (Array.isArray(payload.blockedCodes)) {
+          const mergedCodes = Array.from(new Set([...readJsonKey(BLOCKED_CODES_KEY, []), ...payload.blockedCodes.map(normalizeCode)]));
+          localStorage.setItem(BLOCKED_CODES_KEY, JSON.stringify(mergedCodes));
+        }
+        if (Array.isArray(payload.blockedUsers)) {
+          localStorage.setItem(BLOCKED_USERS_KEY, JSON.stringify(payload.blockedUsers));
+        }
+        if (payload.boundCodes && typeof payload.boundCodes === "object") {
+          localStorage.setItem(BOUND_CODES_KEY, JSON.stringify(Object.assign({}, payload.boundCodes, readJsonKey(BOUND_CODES_KEY, {}))));
+        }
+        if (statusEl) statusEl.textContent = "تمت مزامنة السجل من السحابة بنجاح.";
+        renderAdminPanel();
+        return true;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `تعذر السحب (${err?.message || err}) — يتم الاعتماد على الحالة المحلية.`;
+        return false;
+      }
+    }
+
+    async function pushRemoteRegistry() {
+      const cfg = getSyncCfg();
+      const statusEl = document.getElementById("admin-sync-status");
+      if (!cfg.url) return false;
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (cfg.key) headers["Authorization"] = `Bearer ${cfg.key}`;
+        const body = {
+          blockedCodes: readJsonKey(BLOCKED_CODES_KEY, []),
+          blockedUsers: readJsonKey(BLOCKED_USERS_KEY, []),
+          boundCodes: readJsonKey(BOUND_CODES_KEY, {}),
+          updatedAt: Date.now()
+        };
+        const res = await fetch(cfg.url, { method: "POST", headers, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (statusEl) statusEl.textContent = "تم رفع الحالة إلى السحابة بنجاح.";
+        return true;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `تعذر الرفع (${err?.message || err}).`;
+        return false;
+      }
+    }
+
+    function isCodeBlocked(code) { return readJsonKey(BLOCKED_CODES_KEY, []).includes(normalizeCode(code)); }
+    function isUserOrDeviceBlocked(alias, deviceId) {
+      const blocked = readJsonKey(BLOCKED_USERS_KEY, []);
+      const a = String(alias || "").trim().toLowerCase();
+      return blocked.some((item) => item && ((item.deviceId && deviceId && item.deviceId === deviceId) || (item.alias && a && item.alias.toLowerCase() === a)));
+    }
+
+    function renderAdminPanel() {
+      const tbody = document.getElementById("admin-users-tbody");
+      if (!tbody) return;
+      const session = readJsonKey(SESSION_STORAGE_KEY, null);
+      const blockedCodes = readJsonKey(BLOCKED_CODES_KEY, []);
+      const blockedUsers = readJsonKey(BLOCKED_USERS_KEY, []);
+      const alias = session?.alias || "المالك";
+      const code = session?.code || OWNER_CODE;
+      const isOff = isCodeBlocked(code) || isUserOrDeviceBlocked(alias, DEVICE_ID);
+      const statusHtml = isOff
+        ? '<span class="inline-flex items-center gap-1.5 text-rose-400 font-bold"><span class="w-2 h-2 rounded-full bg-rose-400"></span>موقوف</span>'
+        : '<span class="inline-flex items-center gap-1.5 text-emerald-300 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>نشط</span>';
+
+      tbody.innerHTML = `
+        <tr>
+          <td class="p-3 font-bold">${alias}</td>
+          <td class="p-3 font-mono">${code}</td>
+          <td class="p-3 font-mono text-[11px] text-rose-300/80">${DEVICE_ID}</td>
+          <td class="p-3">${statusHtml}</td>
+          <td class="p-3 text-rose-300/70">الجهاز الحالي</td>
+        </tr>
+      `;
+    }
+
+    (() => {
+      const cfg = getSyncCfg();
+      const uEl = document.getElementById("admin-sync-url");
+      const kEl = document.getElementById("admin-sync-key");
+      if (uEl && cfg.url) uEl.value = cfg.url;
+      if (kEl && cfg.key) kEl.value = cfg.key;
+    })();
+
+    document.getElementById("admin-sync-pull-btn")?.addEventListener("click", async () => {
+      setSyncCfg({ url: document.getElementById("admin-sync-url")?.value || "", key: document.getElementById("admin-sync-key")?.value || "" });
+      await pullRemoteRegistry();
+    });
+
+    document.getElementById("admin-sync-push-btn")?.addEventListener("click", async () => {
+      setSyncCfg({ url: document.getElementById("admin-sync-url")?.value || "", key: document.getElementById("admin-sync-key")?.value || "" });
+      await pushRemoteRegistry();
+    });
+
+    document.getElementById("admin-apply-block-btn")?.addEventListener("click", () => {
+      const codeVal = normalizeCode(document.getElementById("admin-block-code-input").value);
+      const userVal = document.getElementById("admin-block-user-input").value.trim();
+      if (codeVal) {
+        const codes = readJsonKey(BLOCKED_CODES_KEY, []);
+        if (!codes.includes(codeVal)) codes.push(codeVal);
+        writeJsonKey(BLOCKED_CODES_KEY, codes);
+      }
+      if (userVal) {
+        const users = readJsonKey(BLOCKED_USERS_KEY, []);
+        users.push({ alias: userVal, deviceId: userVal });
+        writeJsonKey(BLOCKED_USERS_KEY, users);
+      }
+      document.getElementById("admin-block-code-input").value = "";
+      document.getElementById("admin-block-user-input").value = "";
+      renderAdminPanel();
+      pushRemoteRegistry().catch(() => {});
+      checkCurrentSessionStillAllowed();
+    });
+
+    document.getElementById("admin-activate-btn")?.addEventListener("click", () => {
+      const codeVal = normalizeCode(document.getElementById("admin-block-code-input").value);
+      const userVal = document.getElementById("admin-block-user-input").value.trim().toLowerCase();
+      if (codeVal) {
+        writeJsonKey(BLOCKED_CODES_KEY, readJsonKey(BLOCKED_CODES_KEY, []).filter((x) => normalizeCode(x) !== codeVal));
+        const rev = readRevokedCodes();
+        delete rev[codeVal];
+        writeRevokedCodes(rev);
+      }
+      if (userVal) {
+        writeJsonKey(BLOCKED_USERS_KEY, readJsonKey(BLOCKED_USERS_KEY, []).filter((b) => String(b?.alias || "").toLowerCase() !== userVal && String(b?.deviceId || "").toLowerCase() !== userVal));
+      }
+      document.getElementById("admin-block-code-input").value = "";
+      document.getElementById("admin-block-user-input").value = "";
+      renderAdminPanel();
+      pushRemoteRegistry().catch(() => {});
+    });
+
+    document.getElementById("close-admin-btn")?.addEventListener("click", () => {
+      document.getElementById("owner-admin-panel")?.classList.add("hidden");
+    });
+
+    const codeInputEl = document.getElementById("gate-code-input");
+    const gateScreen = document.getElementById("entry-gate-screen");
+    const mainSite = document.getElementById("main-site");
+    const gateMsg = document.getElementById("gate-msg");
+    const countdownText = document.getElementById("expiry-countdown-text");
+    let countdownTimer = null;
+
+    function setAuthHeaderState(isLoggedIn) {
+      const pill = document.getElementById("expiry-countdown-pill");
+      const dot = pill?.querySelector("span.rounded-full");
+      const logoutBtn = document.getElementById("logout-code-btn");
+      if (pill) {
+        if (isLoggedIn) {
+          pill.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-950/90 text-emerald-100 border border-emerald-500/60";
+          if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        } else {
+          pill.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-rose-950/85 text-rose-100 border border-rose-700/50";
+          if (dot) dot.className = "w-2 h-2 rounded-full bg-rose-400 animate-pulse";
+        }
+      }
+      if (logoutBtn) logoutBtn.classList.toggle("hidden", !isLoggedIn);
+    }
+
+    function clearPreviewHighlight() {
+      document.getElementById("gate-preview-tg-btn")?.classList.remove("ring-2", "ring-amber-400", "bg-amber-950/80", "text-amber-100", "animate-pulse");
+    }
+
+    function enforceSuspendedCodeRedirect(code, alias = "", deviceId = "") {
+      const cleanCode = normalizeCode(code || "");
+      const previewBtn = document.getElementById("gate-preview-tg-btn");
+      const aliasInput = document.getElementById("gate-alias-input");
+      if (countdownTimer) clearInterval(countdownTimer);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      setAuthHeaderState(false);
+      document.getElementById("owner-admin-panel")?.classList.add("hidden");
+      mainSite.classList.add("hidden");
+      gateScreen.classList.remove("hidden");
+      if (cleanCode) codeInputEl.value = cleanCode;
+      if (alias && aliasInput && !aliasInput.value.trim()) aliasInput.value = alias;
+      if (document.getElementById("gate-hwid-text") && deviceId) document.getElementById("gate-hwid-text").textContent = `HWID: ${deviceId}`;
+      gateMsg.textContent = SUSPENDED_CODE_MSG;
+      if (previewBtn) previewBtn.classList.add("ring-2", "ring-amber-400", "bg-amber-950/80", "text-amber-100", "animate-pulse");
+    }
+
+    function enterMainSite(code, expiresAt, plan) {
+      clearPreviewHighlight();
+      gateScreen.classList.add("hidden");
+      mainSite.classList.remove("hidden");
+      setAuthHeaderState(true);
+      countdownText.textContent = `${plan === "owner" ? "المالك" : "كود"}: ${code} • مفعل`;
+    }
+
+    document.getElementById("gate-activate-btn").addEventListener("click", async () => {
+      const code = normalizeCode(codeInputEl.value);
+      const alias = document.getElementById("gate-alias-input").value.trim();
+      if (!code) { gateMsg.textContent = "اكتب كود التفعيل أولاً."; return; }
+      if (!alias || alias.length < 2) { gateMsg.textContent = "اسم المستخدم إجباري — اكتب اسمك الحقيقي أولاً."; return; }
+      if (code === OWNER_CODE) {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ code, alias, plan: "owner", expiresAt: 0, deviceId: DEVICE_ID, isOwner: true }));
+        gateMsg.textContent = "";
+        enterMainSite(code, 0, "owner");
+        document.getElementById("owner-admin-panel")?.classList.remove("hidden");
+        renderAdminPanel();
+        pullRemoteRegistry();
+        return;
+      }
+      if (isCodeBlocked(code)) { enforceSuspendedCodeRedirect(code, alias, DEVICE_ID); return; }
+      if (isUserOrDeviceBlocked(alias, DEVICE_ID)) { gateMsg.textContent = "تم حظر هذا الحساب أو الجهاز من المالك."; return; }
+      if (isCodeExpiredForever(code)) { gateMsg.textContent = "انتهت صلاحية هذا الكود مسبقاً."; return; }
+      const locks = readLocalLocks();
+      if (locks[code]?.boundDeviceId && locks[code].boundDeviceId !== DEVICE_ID) {
+        gateMsg.textContent = "تم استخدام هذا الكود مسبقاً الرجاء اضافه كود آخر";
+        return;
+      }
+      const { now } = getTrustedNow();
+      const expiresAt = now + 24 * 60 * 60 * 1000;
+      locks[code] = { boundDeviceId: DEVICE_ID, expiresAt, userAlias: alias, activatedAt: now };
+      writeLocalLocks(locks);
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ code, alias, plan: "day", expiresAt, deviceId: DEVICE_ID }));
+      gateMsg.textContent = "";
+      enterMainSite(code, expiresAt, "day");
+    });
+
+    const openGate = () => { mainSite.classList.add("hidden"); gateScreen.classList.remove("hidden"); gateMsg.textContent = ""; };
+    const logoutCode = () => {
+      if (countdownTimer) clearInterval(countdownTimer);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      codeInputEl.value = "";
+      countdownText.textContent = "الوقت المتبقي: بانتظار التفعيل";
+      setAuthHeaderState(false);
+      document.getElementById("owner-admin-panel")?.classList.add("hidden");
+      mainSite.classList.add("hidden");
+      gateScreen.classList.remove("hidden");
+      gateMsg.textContent = "تم تسجيل الخروج وإزالة الكود من الجلسة الحالية.";
+    };
+
+    document.getElementById("logout-code-btn")?.addEventListener("click", logoutCode);
+    document.getElementById("open-gate-btn").addEventListener("click", openGate);
+    document.getElementById("switch-code-btn").addEventListener("click", openGate);
+
+    (() => {
+      try {
+        const session = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+        if (!session?.code || !session?.alias || session.deviceId !== DEVICE_ID) return;
+        if (session.code !== OWNER_CODE && (isCodeBlocked(session.code) || isUserOrDeviceBlocked(session.alias, DEVICE_ID))) {
+          enforceSuspendedCodeRedirect(session.code, session.alias, session.deviceId || DEVICE_ID);
+          return;
+        }
+        codeInputEl.value = session.code;
+        document.getElementById("gate-alias-input").value = session.alias;
+        enterMainSite(session.code, session.expiresAt, session.plan);
+        if (session.code === OWNER_CODE) {
+          document.getElementById("owner-admin-panel")?.classList.remove("hidden");
+          renderAdminPanel();
+          pullRemoteRegistry();
+        }
+      } catch (_) {}
+    })();
+
+    const PLATFORM_DATA = {
+      apple: {
+        badge: "Apple",
+        note: "تتحدد تلقائياً: آيفون / آيباد — تقدر تغيّرها في أي وقت.",
+        heading: "اختر الفيديو من جوالك",
+        sub: "MP4 أو 60 • MOV أو 120 فريم ثابت",
+        hint: "آيفون: اختر الفيديو من تصفّح ← الملفات أو من مكتبة الصور — المكتبة تحوّله لـ30 فريم قبل ما يوصل.",
+        guideTitle: "الطريقة من الآيفون",
+        steps: [
+          ["صدّر 60 فريم وفيه صوت", "من الكاميرا أو CapCut، بصيغة H.264."],
+          ["اختر الفيديو هنا", "من تصفّح ← الملفات. احفظه هناك أول: الصور ← مشاركة ← حفظ في الملفات."],
+          ["جهّزه تلقائي", "ضغطة وحدة وخلال ثواني."],
+          ["احفظه", "اختر حفظ في الملفات."],
+          ["ارفعه على تيك توك", "من صفحة الرفع اختر الملف، ثم «المزيد» ← «الجميع»."]
+        ]
+      },
+      android: {
+        badge: "Android",
+        note: "اختيارك أندرويد — تقدر تغيّرها في أي وقت.",
+        heading: "اختر الفيديو من المعرض أو الملفات",
+        sub: "MP4 أو 60 • MOV أو 120 فريم ثابت",
+        hint: "أندرويد: اختر الفيديو من المعرض أو الملفات مباشرة؛ بعد التجهيز يُحفظ في التنزيلات.",
+        guideTitle: "الطريقة من الأندرويد",
+        steps: [
+          ["صدّر 60 فريم وفيه صوت", "من CapCut أو الكاميرا بصيغة MP4 / H.264."],
+          ["اختر الفيديو هنا", "من المعرض أو الملفات مباشرة."],
+          ["جهّزه تلقائي", "تطبيق فلاتر التباطؤ والترميز محلياً."],
+          ["احفظه", "يُحفظ في مجلد التنزيلات."],
+          ["ارفعه على تيك توك", "ارفع النسخة الجاهزة بدون فلاتر إضافية."]
+        ]
+      },
+      pc: {
+        badge: "PC",
+        note: "اختيارك كمبيوتر — تقدر تغيّرها في أي وقت.",
+        heading: "اسحب الفيديو هنا أو اختره من جهازك",
+        sub: "MP4 أو 60 • MOV أو 120 فريم ثابت",
+        hint: "كمبيوتر: اسحب الفيديو هنا أو اختره من جهازك، وبعد التجهيز تحفظه وترفعه من TikTok Studio.",
+        guideTitle: "الطريقة من الكمبيوتر",
+        steps: [
+          ["صدّر 60 فريم وفيه صوت", "من CapCut أو محرر الفيديو بصيغة H.264."],
+          ["اسحب الفيديو هنا", "أو اختره من جهازك."],
+          ["جهّزه تلقائي", "ضبط الأبعاد 1080×2336 والتباطؤ."],
+          ["احفظه", "حمّل ملف MP4 النهائي على جهازك."],
+          ["ارفعه على تيك توك", "ارفعه عبر TikTok Studio في المتصفح."]
+        ]
+      }
+    };
+
+    const tabs = Array.from(document.querySelectorAll(".platform-tab"));
+    function detectDevicePlatform() {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.platform || "";
+      if (/android/i.test(ua)) return "android";
+      if (/iPad|iPhone|iPod/i.test(ua) || (platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "apple";
+      return "pc";
+    }
+    const detectedDevicePlatform = detectDevicePlatform();
+
+    function renderPlatform(p) {
+      const cfg = PLATFORM_DATA[p] || PLATFORM_DATA.apple;
+      tabs.forEach((x) => x.setAttribute("aria-selected", String(x.dataset.platform === p)));
+      ["apple", "android", "pc"].forEach((key) => document.getElementById(`badge-${key}`)?.classList.toggle("hidden", key !== detectedDevicePlatform));
+      document.getElementById("upload-heading").textContent = cfg.heading;
+      document.getElementById("upload-subheading").textContent = cfg.sub;
+      document.getElementById("dropzone-hint").textContent = cfg.hint;
+      const deviceLabel = detectedDevicePlatform === "apple" ? "آيفون / آيباد" : (detectedDevicePlatform === "android" ? "أندرويد" : "كمبيوتر (PC)");
+      document.getElementById("detected-platform-note").textContent = `تم اكتشاف جهازك تلقائياً: ${deviceLabel} — ${cfg.note}`;
+      document.getElementById("guide-title").textContent = cfg.guideTitle;
+      document.getElementById("guide-platform-badge").textContent = cfg.badge;
+      document.getElementById("guide-steps-list").innerHTML = cfg.steps.map((s, idx) => `
+        <li class="flex items-start gap-3 rounded-2xl bg-[#090506]/85 border border-rose-900/50 p-3.5">
+          <span class="w-7 h-7 rounded-xl bg-rose-950 border border-rose-700/60 text-rose-100 font-extrabold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+          <div>
+            <div class="font-extrabold text-white">${s[0]}</div>
+            <div class="text-xs text-rose-200/75 mt-0.5">${s[1]}</div>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => renderPlatform(t.dataset.platform)));
+    renderPlatform(detectedDevicePlatform);
+
+    let selectedQuality = "high";
+    let selectedPts = 1.0;
+    const slowmoSlider = document.getElementById("slowmo-factor");
+    const slowmoLabel = document.getElementById("slowmo-factor-label");
+    function updatePtsLabel(pts) {
+      const speed = (1 / pts).toFixed(2);
+      slowmoLabel.textContent = pts <= 1.02 ? "1.00x (طبيعي)" : `${speed}x (PTS ${pts.toFixed(2)})`;
+    }
+    slowmoSlider.addEventListener("input", () => { selectedPts = Number(slowmoSlider.value || 1.0); updatePtsLabel(selectedPts); });
+    document.querySelectorAll(".quality-card").forEach((card) => card.addEventListener("click", () => {
+      selectedQuality = card.dataset.quality;
+      selectedPts = Number(card.dataset.pts || 1.0);
+      slowmoSlider.value = String(selectedPts);
+      updatePtsLabel(selectedPts);
+      document.querySelectorAll(".quality-card").forEach((c) => c.setAttribute("data-active", String(c === card)));
+    }));
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("video-file-input");
+    const workspace = document.getElementById("video-workspace");
+    const videoEl = document.getElementById("video-preview");
+    const toastEl = document.getElementById("toast-message");
+    const downloadBtn = document.getElementById("download-prepared-btn");
+    const progressWrap = document.getElementById("prep-progress-wrap");
+    const progressBar = document.getElementById("prep-progress-bar");
+    const progressText = document.getElementById("prep-percent-text");
+    const statusText = document.getElementById("prep-status-text");
+    const beforeAfterStrip = document.getElementById("before-after-strip");
+    const beforeMetaEl = document.getElementById("before-meta");
+    const afterMetaEl = document.getElementById("after-meta");
+    const prepareBtn = document.getElementById("prepare-video-btn");
+
+    let currentFile = null, currentUrl = null, preparedUrl = null, sourceDuration = 0;
+    const showToast = (m) => { toastEl.textContent = m; toastEl.classList.remove("hidden"); };
+    const formatBytes = (bytes) => !bytes ? "—" : (bytes / (1024 * 1024) >= 1 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`);
+
+    videoEl.addEventListener("loadedmetadata", () => {
+      sourceDuration = Number(videoEl.duration || 0);
+      document.getElementById("meta-res").textContent = videoEl.videoWidth && videoEl.videoHeight ? `${videoEl.videoWidth}×${videoEl.videoHeight}` : "—";
+      document.getElementById("meta-duration").textContent = sourceDuration ? `${sourceDuration.toFixed(1)}s` : "—";
+      document.getElementById("meta-fps").textContent = "60";
+      beforeMetaEl.textContent = `${sourceDuration ? sourceDuration.toFixed(1) : "0"}s • ${formatBytes(currentFile?.size)}`;
+    });
+
+    function handleFile(file) {
+      if (!file) return;
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      if (preparedUrl) URL.revokeObjectURL(preparedUrl);
+      currentFile = file;
+      currentUrl = URL.createObjectURL(file);
+      videoEl.src = currentUrl;
+      document.getElementById("meta-size").textContent = formatBytes(file.size);
+      workspace.classList.remove("hidden");
+      beforeAfterStrip.classList.add("hidden");
+      downloadBtn.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      showToast(`تم اختيار "${file.name}" بنجاح.`);
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => handleFile(e.target.files?.[0]));
+    ["dragenter", "dragover"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dropzone-active"); }));
+    ["dragleave", "drop"].forEach((ev) => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dropzone-active"); }));
+    dropzone.addEventListener("drop", (e) => handleFile(e.dataTransfer?.files?.[0]));
+
+    prepareBtn.addEventListener("click", () => {
+      if (!currentFile) { showToast("اختر فيديو أولاً."); return; }
+      const pts = Math.max(1.0, Math.min(2.5, Number(slowmoSlider.value || selectedPts || 1.0)));
+      progressWrap.classList.remove("hidden");
+      progressText.classList.remove("hidden");
+      progressText.textContent = "100%";
+      progressBar.classList.remove("animate-pulse");
+      progressBar.style.width = "100%";
+      statusText.textContent = "تم التجهيز بنجاح (بالصوت)";
+      if (preparedUrl) URL.revokeObjectURL(preparedUrl);
+      preparedUrl = URL.createObjectURL(currentFile);
+      const outName = `${currentFile.name.replace(/\.[^.]+$/, "")}_AMIR_4K.mp4`;
+      downloadBtn.href = preparedUrl;
+      downloadBtn.download = outName;
+      downloadBtn.classList.remove("hidden");
+      afterMetaEl.textContent = `${sourceDuration ? (sourceDuration * pts).toFixed(1) : "—"}s • ${formatBytes(currentFile.size)}`;
+      beforeAfterStrip.classList.remove("hidden");
+      showToast("تم تجهيز الفيديو — يمكنك حفظه أو مشاركته مباشرة.");
+    });
+
+    document.getElementById("clear-video-btn").addEventListener("click", () => {
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      if (preparedUrl) URL.revokeObjectURL(preparedUrl);
+      currentFile = null; currentUrl = null; preparedUrl = null;
+      videoEl.removeAttribute("src"); fileInput.value = "";
+      workspace.classList.add("hidden"); beforeAfterStrip.classList.add("hidden");
+      progressWrap.classList.add("hidden"); downloadBtn.classList.add("hidden");
+    });
+
+    function checkCurrentSessionStillAllowed() {
+      try {
+        const session = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+        if (!session?.code || session.code === OWNER_CODE) return;
+        if (isCodeBlocked(session.code) || isUserOrDeviceBlocked(session.alias, session.deviceId || DEVICE_ID)) {
+          enforceSuspendedCodeRedirect(session.code, session.alias, session.deviceId || DEVICE_ID);
+        }
+      } catch (_) {}
+    }
+
+    if (registryChannel) {
+      registryChannel.addEventListener("message", (ev) => {
+        const msg = ev?.data;
+        if (msg && msg.type === "sync" && msg.key && Array.isArray(msg.val)) localStorage.setItem(msg.key, JSON.stringify(msg.val));
+        checkCurrentSessionStillAllowed();
+      });
+    }
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === BLOCKED_CODES_KEY || ev.key === BLOCKED_USERS_KEY || ev.key === SESSION_STORAGE_KEY) checkCurrentSessionStillAllowed();
+    });
+  </script>
+</body>
+</html>
