@@ -3479,6 +3479,42 @@ const prepareBtn = document.getElementById("prepare-video-btn");
     window.addEventListener("unhandledrejection", function (ev) {
       var el = document.getElementById("gate-msg") || document.getElementById("toast-message");
       if (el) { el.classList.remove("hidden"); el.textContent = "خطأ: " + (ev.reason && ev.reason.message ? ev.reason.message : ev.reason || "غير معروف"); }
+      <!-- Telegram Site Card -->
+    <a
+      href="https://t.me/Amir1v99"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="glass-panel rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-rose-500/70 transition group"
+    >
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-12 h-12 rounded-2xl overflow-hidden border border-rose-500/50 bg-[#14080c] shrink-0 flex items-center justify-center">
+          <img
+            src="./logo.png"
+            alt="شعار AMIR QUALITY"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';document.getElementById('tg-card-logo-fallback').classList.remove('hidden');"
+          />
+          <span id="tg-card-logo-fallback" class="hidden text-xs font-extrabold text-rose-200">AMIR</span>
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm sm:text-base text-white group-hover:text-rose-100 transition">
+            موقع التيليجرام الخاص بنا
+          </div>
+          <p class="text-xs text-rose-200/75 truncate" dir="ltr">t.me/Amir1v99</p>
+        </div>
+      </div>
+      <span class="text-rose-300 text-lg font-bold shrink-0">‹</span>
+    </a>
+
+    <footer class="text-center text-xs text-rose-300/70 pt-2">
+      <a href="https://t.me/Amir1v99" target="_blank" rel="noopener noreferrer" class="hover:text-rose-100 underline">t.me/Amir1v99</a>
+      <span class="mx-2">•</span>
+      <span dir="ltr">amir4K_VIDEO.com</span>
+      <span class="mx-2">•</span>
+      <span>AMIR QUALITY • 2026</span>
+    </footer>
+  </main>
+ 
     });
   </script>
 </body>
